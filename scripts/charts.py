@@ -2,12 +2,13 @@
 usage: python3 scripts/charts.py -> assets/*.svg
 
 Reads:
-  - results/real/               (Claude Opus 5.5, Claude Code, pre-registered)
-  - results/real_gemini_neon/   (Gemini 4 Neon XHigh, Antigravity CLI, generalisation)
-  - results/real_deepseek_1214/ (DeepSeek V4.1 Flash-1214, Claude Code, generalisation)
-Palette: nonhuman brand system (Ink / Bone / Volt Dark / Moss Light / high-contrast Orange comparator / DeepSeek Cyan).
+  - results/real/                 (Claude Opus 5.5, Claude Code, pre-registered)
+  - results/real_gemini_neon/     (Gemini 4 Neon XHigh, Antigravity CLI, generalisation)
+  - results/real_gemini_hydrogen/ (Gemini 4 Hydrogen XHigh, Antigravity CLI, cross-tier)
+  - results/real_deepseek_1214/   (DeepSeek V4.1 Flash-1214, Claude Code, generalisation)
+Palette: nonhuman brand system (Ink / Bone / Volt Dark / Moss Light / high-contrast Orange comparator / model accents).
 """
-import csv, json, math, os, statistics as st
+import csv, json, math, os, random, statistics as st
 
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 RES, OUT = os.path.join(ROOT, "results"), os.path.join(ROOT, "assets")
@@ -17,14 +18,14 @@ THEME = {
     "light": dict(
         t1="#09090b", t2="#3f3f46", t3="#71717a", grid="#e4e4e7", gap="#ffffff",
         brand="#4d7c0f", comp="#ea580c",
-        model_opus="#2563eb", model_neon="#4d7c0f", model_ds="#0891b2",
+        model_opus="#2563eb", model_neon="#4d7c0f", model_hydro="#7c3aed", model_ds="#0891b2",
         s=["#2563eb", "#ea580c", "#059669", "#d97706"],
         tile="#faf9f5", border="#e4e4e7",
     ),
     "dark": dict(
         t1="#faf9f5", t2="#d4d4d8", t3="#8e8e98", grid="#242429", gap="#0d1117",
         brand="#c8ff2e", comp="#f97316",
-        model_opus="#60a5fa", model_neon="#c8ff2e", model_ds="#22d3ee",
+        model_opus="#60a5fa", model_neon="#c8ff2e", model_hydro="#a78bfa", model_ds="#22d3ee",
         s=["#60a5fa", "#f97316", "#34d399", "#fbbf24"],
         tile="#111114", border="#27272a",
     ),
@@ -53,6 +54,17 @@ def load_dataset(subdir, grades_file, *, cw_w=1.25, cr_w=0.05, out_w=5.0, has_cw
     cost = lambda r: float(r["in"]) + cw_w * float(r["cw"]) + cr_w * float(r["cr"]) + out_w * float(r["out"])
     tot = {a: sum(cost(runs[(t, a)]) for t in valid) for a in ARMS}
     rel = {a: tot[a] / tot["baseline"] for a in ARMS}
+    ci = {}
+    for a in ARMS:
+        if a == "baseline":
+            ci[a] = (1.0, 1.0)
+        else:
+            rng = random.Random(0)
+            bs = sorted(
+                sum(cost(runs[(t, a)]) for t in s) / sum(cost(runs[(t, "baseline")]) for t in s)
+                for s in (rng.choices(valid, k=len(valid)) for _ in range(10000))
+            )
+            ci[a] = (bs[250], bs[9749])
     calls = {a: st.mean(float(runs[(t, a)]["calls"]) for t in valid) for a in ARMS}
     resolved = {a: sum(bool(grades[(t, a)]["resolved"]) for t in valid) for a in ARMS}
     cheaper = {a: sum(cost(runs[(t, a)]) < cost(runs[(t, "baseline")]) for t in valid) for a in ARMS}
@@ -98,11 +110,12 @@ def load_dataset(subdir, grades_file, *, cw_w=1.25, cr_w=0.05, out_w=5.0, has_cw
                 parts[a]["thinking"].append(th)
 
     anat = {a: {k: st.mean(v) for k, v in parts[a].items()} for a in ARMS}
-    return dict(valid=valid, tot=tot, rel=rel, calls=calls, resolved=resolved, cheaper=cheaper, per_task=per_task, anat=anat)
+    return dict(valid=valid, tot=tot, rel=rel, ci=ci, calls=calls, resolved=resolved, cheaper=cheaper, per_task=per_task, anat=anat)
 
 
 OPUS = load_dataset("real", "grades_heldout.jsonl", cw_w=1.25, cr_w=0.05, out_w=5.0, has_cw=True)
 NEON = load_dataset("real_gemini_neon", "grades_neon.jsonl", cw_w=1.0, cr_w=0.05, out_w=5.0, has_cw=False)
+HYDRO = load_dataset("real_gemini_hydrogen", "grades_hydrogen.jsonl", cw_w=1.0, cr_w=0.05, out_w=5.0, has_cw=False)
 DS1214 = load_dataset("real_deepseek_1214", "grades_ds_1214.jsonl", cw_w=1.0, cr_w=0.02, out_w=4.0, has_cw=False)
 
 
@@ -143,42 +156,48 @@ def svg(w, h, body, title):
 
 def hero(T):
     cards = [
-        ("Claude Opus 5.5", "Claude Code · pre-registered", OPUS, T["model_opus"], "0.76–0.88", "resolved"),
-        ("Gemini 4 Neon XHigh", "Antigravity CLI · generalisation", NEON, T["model_neon"], "0.72–0.81", "resolved"),
-        ("DeepSeek V4.1 Flash-1214", "Claude Code · generalisation", DS1214, T["model_ds"], "0.57–0.81", "resolved (+1)"),
+        ("Claude Opus 5.5", "Claude Code · pre-registered", OPUS, T["model_opus"], "resolved"),
+        ("Gemini 4 Neon XHigh", "Antigravity CLI · generalisation", NEON, T["model_neon"], "resolved"),
+        ("Gemini 4 Hydrogen XHigh", "Antigravity CLI · cross-tier", HYDRO, T["model_hydro"], "resolved"),
+        ("DeepSeek V4.1 Flash-1214", "Claude Code · generalisation", DS1214, T["model_ds"], "resolved (+1)"),
     ]
-    w, h, gap = 900, 174, 15
-    cw = (w - 2 * gap) / 3  # 290px each
+    w, gap, ch = 900, 14, 164
+    cw = (w - gap) / 2  # 443px each in a clean 2x2 grid
+    h = 2 * ch + gap
     b = ""
-    for i, (title, sub, D, accent, ci, res_lab) in enumerate(cards):
-        x = i * (cw + gap)
-        b += f'<rect x="{x+0.5:.1f}" y="0.5" width="{cw-1:.1f}" height="{h-1}" rx="10" fill="{T["tile"]}" stroke="{T["border"]}" stroke-width="1"/>'
-        b += f'<rect x="{x+16:.1f}" y="0.5" width="44" height="2.5" rx="1" fill="{accent}"/>'
-        b += optic_dots(x + 20, 24.5, T["brand"])
-        b += text(x + 31, 29, title, T["t1"], 13, 650)
-        b += text(x + 31, 44, sub, T["t3"], 10.5, 400)
+    for i, (title, sub, D, accent, res_lab) in enumerate(cards):
+        col, row = i % 2, i // 2
+        x = col * (cw + gap)
+        y = row * (ch + gap)
+        lo, hi = D["ci"]["nonhuman"]
+        ci_txt = f"{lo:.2f}–{hi:.2f}"
+        b += f'<rect x="{x+0.5:.1f}" y="{y+0.5:.1f}" width="{cw-1:.1f}" height="{ch-1}" rx="10" fill="{T["tile"]}" stroke="{T["border"]}" stroke-width="1"/>'
+        b += f'<rect x="{x+20:.1f}" y="{y+0.5:.1f}" width="52" height="2.5" rx="1" fill="{accent}"/>'
+        b += optic_dots(x + 24, y + 24.5, T["brand"])
+        b += text(x + 36, y + 29, title, T["t1"], 14, 650)
+        b += text(x + cw - 20, y + 28, sub, T["t3"], 11, 400, "end")
         pct = f"−{(1 - D['rel']['nonhuman']) * 100:.0f}%"
-        b += text(x + 16, 92, pct, T["brand"], 31, 750, mono=True)
-        b += text(x + 108, 76, "billed cost vs no skill", T["t2"], 11.5, 500)
-        b += text(x + 108, 92, f"{D['rel']['nonhuman']:.2f}× ({ci}) · pt {D['rel']['ponytail']:.2f}×", T["t3"], 10.2)
-        b += f'<line x1="{x+16:.1f}" y1="112" x2="{x+cw-16:.1f}" y2="112" stroke="{T["grid"]}" stroke-width="1"/>'
+        b += text(x + 20, y + 83, pct, T["brand"], 34, 750, mono=True)
+        b += text(x + 124, y + 66, "billed cost vs no skill", T["t2"], 12.5, 500)
+        b += text(x + 124, y + 83, f"{D['rel']['nonhuman']:.2f}× ({ci_txt}) · Ponytail {D['rel']['ponytail']:.2f}×", T["t3"], 11, mono=True)
+        b += f'<line x1="{x+20:.1f}" y1="{y+102:.1f}" x2="{x+cw-20:.1f}" y2="{y+102:.1f}" stroke="{T["grid"]}" stroke-width="1"/>'
         cols = [
             (f"{D['resolved']['nonhuman']}/{len(D['valid'])}", res_lab),
-            (f"{D['calls']['baseline']:.1f}→{D['calls']['nonhuman']:.1f}", "calls / run"),
-            (f"{D['cheaper']['nonhuman']}/{len(D['valid'])}", "cheaper"),
+            (f"{D['calls']['baseline']:.1f} → {D['calls']['nonhuman']:.1f}", "calls / run"),
+            (f"{D['cheaper']['nonhuman']}/{len(D['valid'])}", "tasks cheaper"),
         ]
-        xs = [x + 16, x + 108, x + 216]
+        xs = [x + 20, x + 162, x + 324]
         for cx, (val, lab) in zip(xs, cols):
-            b += text(cx, 136, val, T["t1"], 13, 650, mono=True)
-            b += text(cx, 152, lab, T["t3"], 10.5)
-    return svg(w, h, b, "nonhuman headline results on Claude Opus 5.5, Gemini 4 Neon XHigh, and DeepSeek V4.1 Flash-1214")
+            b += text(cx, y + 127, val, T["t1"], 14, 650, mono=True)
+            b += text(cx, y + 144, lab, T["t3"], 11)
+    return svg(w, h, b, "nonhuman headline results on Claude Opus 5.5, Gemini 4 Neon XHigh, Gemini 4 Hydrogen XHigh, and DeepSeek V4.1 Flash-1214")
 
 
 def anatomy(T):
     keys = [("prefix", "Prefix re-read"), ("growth", "Context growth"), ("output", "Visible output"), ("thinking", "Thinking")]
     w, left, right, bh, band = 900, 96, 214, 20, 32
     bar_w = w - left - right
-    h = 474
+    h = 606
     b = text(0, 18, "Where the bill goes (per run, normalised to each model's No skill = 100%)", T["t1"], 15, 650)
     b += text(0, 37, "exact 4-term accounting on 16 held-out SWE-Bench Pro tasks · fewer calls shrink context growth and thinking", T["t3"], 12)
     lx = 0
@@ -190,7 +209,8 @@ def anatomy(T):
     panels = [
         (88, "Claude Opus 5.5", "Claude Code · 1 / 1.25 cw / 0.05 cr / 5 out", OPUS, T["model_opus"]),
         (220, "Gemini 4 Neon XHigh", "Antigravity CLI · $3 / $0.15 / $15 per 1M (1 / 0.05 cr / 5 out)", NEON, T["model_neon"]),
-        (352, "DeepSeek V4.1 Flash-1214", "Claude Code · $0.30 / $0.006 / $1.20 peak (1 / 0.02 cr / 4 out)", DS1214, T["model_ds"]),
+        (352, "Gemini 4 Hydrogen XHigh", "Antigravity CLI · $1.50 / $0.075 / $7.50 per 1M (1 / 0.05 cr / 5 out)", HYDRO, T["model_hydro"]),
+        (484, "DeepSeek V4.1 Flash-1214", "Claude Code · $0.30 / $0.006 / $1.20 peak (1 / 0.02 cr / 4 out)", DS1214, T["model_ds"]),
     ]
     for y0, title, sub, D, accent in panels:
         b += f'<rect x="0" y="{y0-10}" width="4" height="13" rx="2" fill="{accent}"/>'
@@ -214,21 +234,22 @@ def anatomy(T):
                 f"{totals[a]/1e3:,.0f}k · {D['calls'][a]:.1f} calls{delta}",
                 T["brand"] if is_nh else T["t2"], 11.5, 650 if is_nh else 400, mono=is_nh
             )
-    return svg(w, h, b, "Billed cost decomposition per run on Claude Opus 5.5, Gemini 4 Neon XHigh, and DeepSeek V4.1 Flash-1214")
+    return svg(w, h, b, "Billed cost decomposition per run on Claude Opus 5.5, Gemini 4 Neon XHigh, Gemini 4 Hydrogen XHigh, and DeepSeek V4.1 Flash-1214")
 
 
 def by_task(T):
-    w = 900
+    w = 1000
     bh, bgap, band, group_hdr = 8.5, 2.5, 26, 24
-    top = 74
+    top = 88
     all_vals = [
         D["per_task"][t][a]
-        for D in (OPUS, NEON, DS1214)
+        for D in (OPUS, NEON, HYDRO, DS1214)
         for t in TASKS
         for a in ("nonhuman", "ponytail")
     ]
     xmax = max(1.4, math.ceil(max(all_vals) * 10) / 10 + 0.05)
-    p1_x0, p2_x0, p3_x0, pw = 42, 332, 622, 236
+    xs = [42, 282, 522, 762]
+    pw = 196
     sx = pw / xmax
 
     y_cursor = top
@@ -244,21 +265,22 @@ def by_task(T):
     h = bottom + 28
 
     b = text(0, 18, "Billed cost per held-out task relative to no skill", T["t1"], 15, 650)
-    b += text(0, 36, "16 SWE-Bench Pro Python tasks (h01–h16) · Opus 16/16 · Neon 16/16 · DeepSeek 1214 13/16 vs 12/16 base", T["t3"], 12)
+    b += text(0, 36, "16 SWE-Bench Pro Python tasks (h01–h16) · Opus 16/16 · Neon 16/16 · Hydrogen 16/16 · DeepSeek 1214 13/16 vs 12/16 base", T["t3"], 12)
     lx = w - 186
     for i, (a, c) in enumerate([("nonhuman", T["brand"]), ("ponytail", T["comp"])]):
         b += f'<rect x="{lx + i*96}" y="9" width="10" height="10" rx="2" fill="{c}"/>'
         b += text(lx + 15 + i * 96, 18, NAME[a], T["t1"] if a == "nonhuman" else T["t2"], 12, 600 if a == "nonhuman" else 400)
 
     panels = [
-        (p1_x0, "Claude Opus 5.5", f"{OPUS['rel']['nonhuman']:.2f}× · pt {OPUS['rel']['ponytail']:.2f}×", OPUS, T["model_opus"]),
-        (p2_x0, "Gemini 4 Neon XHigh", f"{NEON['rel']['nonhuman']:.2f}× · pt {NEON['rel']['ponytail']:.2f}×", NEON, T["model_neon"]),
-        (p3_x0, "DeepSeek Flash-1214", f"{DS1214['rel']['nonhuman']:.2f}× · pt {DS1214['rel']['ponytail']:.2f}×", DS1214, T["model_ds"]),
+        (xs[0], "Claude Opus 5.5", f"{OPUS['rel']['nonhuman']:.2f}× · pt {OPUS['rel']['ponytail']:.2f}×", OPUS, T["model_opus"]),
+        (xs[1], "Gemini 4 Neon XHigh", f"{NEON['rel']['nonhuman']:.2f}× · pt {NEON['rel']['ponytail']:.2f}×", NEON, T["model_neon"]),
+        (xs[2], "Gemini 4 Hydrogen XHigh", f"{HYDRO['rel']['nonhuman']:.2f}× · pt {HYDRO['rel']['ponytail']:.2f}×", HYDRO, T["model_hydro"]),
+        (xs[3], "DeepSeek Flash-1214", f"{DS1214['rel']['nonhuman']:.2f}× · pt {DS1214['rel']['ponytail']:.2f}×", DS1214, T["model_ds"]),
     ]
     for px0, ptitle, psub, D, accent in panels:
-        b += f'<rect x="{px0}" y="50" width="4" height="13" rx="2" fill="{accent}"/>'
+        b += f'<rect x="{px0}" y="51" width="4" height="23" rx="2" fill="{accent}"/>'
         b += text(px0 + 9, 61, ptitle, T["t1"], 11.5, 650)
-        b += text(px0 + pw, 61, psub, T["t3"], 10, 400, "end", mono=True)
+        b += text(px0 + 9, 74, psub, T["t3"], 10, 400, mono=True)
         ticks = [0, 0.5, 1.0, 1.4] if xmax <= 1.45 else [0, 0.5, 1.0, 1.5]
         for tick in ticks:
             if tick > xmax + 1e-6:
@@ -271,20 +293,20 @@ def by_task(T):
 
     for kind, item, y in layout:
         if kind == "group":
-            for px0 in (p1_x0, p2_x0, p3_x0):
+            for px0 in xs:
                 b += f'<line x1="{px0}" y1="{y+19}" x2="{px0+pw}" y2="{y+19}" stroke="{T["grid"]}" stroke-width="0.7"/>'
             b += text(2, y + 14, item, T["t3"], 10.5, 600, halo=T["gap"], halo_w=3, mono=True)
         else:
             t = item
-            b += text(p1_x0 - 8, y + bh + bgap / 2 + 3.5, t, T["t2"], 10.5, 500, "end", mono=True)
+            b += text(xs[0] - 8, y + bh + bgap / 2 + 3.5, t, T["t2"], 10.5, 500, "end", mono=True)
             for px0, _, _, D, _ in panels:
                 v = D["per_task"][t]["nonhuman"]
                 vp = D["per_task"][t]["ponytail"]
                 b += bar(px0, y, v * sx, bh, T["brand"], 2.5)
-                b += text(px0 + v * sx + 4, y + bh - 0.5, f"{v:.2f}×", T["t1"], 9.5, 650, halo=T["gap"], halo_w=2.5, mono=True)
+                b += text(px0 + v * sx + 3.5, y + bh - 0.5, f"{v:.2f}×", T["t1"], 9, 650, halo=T["gap"], halo_w=2.5, mono=True)
                 b += bar(px0, y + bh + bgap, vp * sx, bh, T["comp"], 2.5)
-                b += text(px0 + vp * sx + 4, y + 2 * bh + bgap - 0.5, f"{vp:.2f}×", T["t2"], 9, 500, halo=T["gap"], halo_w=2.5, mono=True)
-    return svg(w, h, b, "Billed cost per held-out task on Claude Opus 5.5, Gemini 4 Neon XHigh, and DeepSeek V4.1 Flash-1214")
+                b += text(px0 + vp * sx + 3.5, y + 2 * bh + bgap - 0.5, f"{vp:.2f}×", T["t2"], 8.5, 500, halo=T["gap"], halo_w=2.5, mono=True)
+    return svg(w, h, b, "Billed cost per held-out task on Claude Opus 5.5, Gemini 4 Neon XHigh, Gemini 4 Hydrogen XHigh, and DeepSeek V4.1 Flash-1214")
 
 
 for mode, T in THEME.items():

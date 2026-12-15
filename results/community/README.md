@@ -1,6 +1,6 @@
 # Community Benchmarks
 
-Maintainer-funded runs currently cover **Claude Opus 5.5** *(Claude Code · pre-registered)* and **Gemini 4 Neon XHigh** *(Antigravity CLI · generalisation)*, plus an earlier **DeepSeek V4.1 Flash** check.
+Maintainer-funded runs currently cover **Claude Opus 5.5** *(Claude Code · pre-registered)*, **Gemini 4 Neon XHigh** *(Antigravity CLI · generalisation)*, **Gemini 4 Hydrogen XHigh** *(Antigravity CLI · cross-tier)*, and **DeepSeek V4.1 Flash-1214** *(Claude Code · generalisation)*.
 
 This leaderboard collects **community-contributed, CI-validated evaluations** of `nonhuman` on additional models and coding harnesses. Every PR is automatically verified by `python3 scripts/validate_submission.py` against raw token counts, official list-price weights, and gold-patch controls.
 
@@ -41,7 +41,7 @@ These combinations are the most requested by users. Open a [Claim Issue](../../i
 
 ## Audit Tiers
 
-- **Tier 1 (Maintainer):** Pre-registered or full-stream audited runs in `results/real/` and `results/real_gemini_neon/`.
+- **Tier 1 (Maintainer):** Pre-registered or full-stream audited runs in `results/real/`, `results/real_gemini_neon/`, `results/real_gemini_hydrogen/`, and `results/real_deepseek_1214/`.
 - **Tier 2 (Community Verified):** All 16 held-out SWE-Bench Pro tasks (`h01`–`h16`), `16/16` passing gold controls, `network_disabled: true`, `git_refs_purged: true`, validated by CI. Adding `billed_calls.csv` with `0.00%` sum parity earns the **Call Audit** tag.
 - **Tier 3 (Community Partial / Fixtures):** Partial held-out subset (`<16` tasks) or Track B controlled security fixtures (`py`, `ts`, `rs`, `c`).
 
