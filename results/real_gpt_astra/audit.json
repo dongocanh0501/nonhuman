@@ -23,14 +23,16 @@
   ],
   "arms": [
     "baseline",
-    "nonhuman"
+    "nonhuman",
+    "ponytail"
   ],
-  "model_runs": 32,
-  "model_calls": 593,
+  "model_runs": 48,
+  "model_calls": 901,
   "gold_pass": 16,
   "resolved": {
     "baseline": 14,
-    "nonhuman": 15
+    "nonhuman": 15,
+    "ponytail": 14
   },
   "discarded": [
     {
@@ -52,6 +54,11 @@
       "task": "h13",
       "arm": "baseline",
       "cause": "quota"
+    },
+    {
+      "task": "h11",
+      "arm": "ponytail",
+      "cause": "quota"
     }
   ],
   "cost_units": "fresh input token equivalents",
@@ -61,7 +68,7 @@
     "output": 40
   },
   "pricing_source": "https://developers.openai.com/api/docs/models/gpt-6.3-astra",
-  "price_checked": "2026-12-16",
+  "price_checked": "2026-12-17",
   "token_definitions": {
     "in": "input_tokens minus cached_input_tokens",
     "cw": "cache_write_input_tokens (all zero)",
@@ -78,14 +85,15 @@
   ],
   "protocol": {
     "repetitions": 1,
-    "order": "baseline then nonhuman",
+    "order": "baseline, nonhuman and then the Ponytail wave, with all three arms in the h06 pilot",
     "pilot": "h06 included once for each listed arm",
     "preregistered": false,
-    "skill": "nonhuman v1.2 via AGENTS.md",
+    "skill": "nonhuman v1.2 and Ponytail loaded separately via local AGENTS.md",
     "container": "linux/amd64, no network",
     "evaluator": "Local patched SWE-Bench Pro evaluator",
     "skill_sha256": {
-      "nonhuman": "0d1915ea919dde5cf92df882587953901794563ccbd7aa6f19e4137e127a0471"
+      "nonhuman": "0d1915ea919dde5cf92df882587953901794563ccbd7aa6f19e4137e127a0471",
+      "ponytail": "44ea9e95bc84ce354242e4414658289e1a7568c030f0e00ae58695be74e02ab1"
     }
   },
   "audit": {
@@ -94,12 +102,12 @@
     "host_file_calls": 0,
     "binary_diffs": 0,
     "public_test_filter": "Edits to public files targeted by the hidden test patch are excluded from grading, following the reference harness.",
-    "h07": "Main repository refs were purged. Two vendor submodules retained refs. Their relative paths were repaired during baseline patch collection and near the start of the nonhuman run. No vendor history queries were observed. Later OpenLibrary preparation also purged submodule refs."
+    "h07": "Main repository refs were purged. Two vendor submodules retained refs. Their relative paths were repaired during baseline patch collection and near the start of the nonhuman run. No vendor history queries were observed. Later OpenLibrary preparation also purged submodule refs. The exception applied only to the baseline and nonhuman arms."
   },
   "sha256": {
-    "billed_runs.csv": "8833ba7a1b1d68ab8581b191e3a8bde84bb2d286350cae4dba5f4c459a92d301",
-    "billed_calls.csv": "830557823308f81eea1323474fbc39256a98f3b9b75d451b210b57ed28d46b61",
-    "grades_astra.jsonl": "8d1e029b9ff909522903a36ff6db2c5638e32be1ff0e7e66f1d74aaee6a79b23"
+    "billed_runs.csv": "5286788c221c36cf7dda57dc798bf84410cbb2b81c3178c0daf1b0c2785934b5",
+    "billed_calls.csv": "1e70a42a399da344f9902c2f4607ec1e862999dd7f68a08bffa9f139dd2e5ee8",
+    "grades_astra.jsonl": "e70f3ada56ecd96cabc08182ca0f08288e588aff5cdd7d7926886315195fd494"
   },
   "runs": [
     {
@@ -127,6 +135,18 @@
       "version": "0.178.0-alpha.5"
     },
     {
+      "task": "h01",
+      "arm": "ponytail",
+      "repeated_token_snapshots": 0,
+      "prompt": "e26151a9df2c9a6ee4be233a01a09f3ad8fbd952f49c5ef72429ab3c123fc073",
+      "patch": "08e9ab9424200a7cdab3c06b27fe7b2669ab2f7e1b51747fdae3d4d18d6eb6f8",
+      "excluded_public": [
+        "test/units/modules/test_mount_facts.py"
+      ],
+      "repo_calls": 15,
+      "version": "0.178.0-alpha.5"
+    },
+    {
       "task": "h02",
       "arm": "baseline",
       "repeated_token_snapshots": 0,
@@ -148,6 +168,18 @@
         "test/units/modules/network/f5/test_bigip_message_routing_route.py"
       ],
       "repo_calls": 14,
+      "version": "0.178.0-alpha.5"
+    },
+    {
+      "task": "h02",
+      "arm": "ponytail",
+      "repeated_token_snapshots": 0,
+      "prompt": "e0d5905411ef2434e3a0fc0044356a2a2d693359ef1a2e5c8cd2b052d036cb73",
+      "patch": "728837baae4aeeb27c336cb41c6aea92fb7a5eca19e5a79a82db4364ca093ac9",
+      "excluded_public": [
+        "test/units/modules/network/f5/test_bigip_message_routing_route.py"
+      ],
+      "repo_calls": 16,
       "version": "0.178.0-alpha.5"
     },
     {
@@ -175,6 +207,18 @@
       "version": "0.178.0-alpha.5"
     },
     {
+      "task": "h03",
+      "arm": "ponytail",
+      "repeated_token_snapshots": 0,
+      "prompt": "edb41bc7ffc84004e15c0a320eba0bfbe5be072c17d1e22038d5c55823a3b069",
+      "patch": "a2ac3b57d6e542fb6ed1ca5a98e517a25e8a09aec9d568806669eaed5ad47266",
+      "excluded_public": [
+        "test/units/module_utils/common/text/formatters/test_human_to_bytes.py"
+      ],
+      "repo_calls": 9,
+      "version": "0.178.0-alpha.5"
+    },
+    {
       "task": "h04",
       "arm": "baseline",
       "repeated_token_snapshots": 0,
@@ -196,6 +240,22 @@
         "test/units/modules/network/nxos/test_nxos_interfaces.py"
       ],
       "repo_calls": 13,
+      "version": "0.178.0-alpha.5"
+    },
+    {
+      "task": "h04",
+      "arm": "ponytail",
+      "repeated_token_snapshots": 0,
+      "prompt": "3df6c7aa3dbf879906385fa77e807d3c258a8bcc6dbd17f26562a2d6a9aee255",
+      "patch": "565b79fa749d5c74b730ee7b45b8ed332f583b5bf3957c4e9e9cc4495543fbb6",
+      "excluded_public": [
+        "test/integration/targets/nxos_interfaces/tests/cli/deleted.yaml",
+        "test/integration/targets/nxos_interfaces/tests/cli/merged.yaml",
+        "test/integration/targets/nxos_interfaces/tests/cli/overridden.yaml",
+        "test/integration/targets/nxos_interfaces/tests/cli/replaced.yaml",
+        "test/units/modules/network/nxos/test_nxos_interfaces.py"
+      ],
+      "repo_calls": 27,
       "version": "0.178.0-alpha.5"
     },
     {
@@ -223,6 +283,18 @@
       "version": "0.178.0-alpha.5"
     },
     {
+      "task": "h05",
+      "arm": "ponytail",
+      "repeated_token_snapshots": 0,
+      "prompt": "10bf0c4b8778a55a49cdebc551e543d154d2b355ee3f8e29445aa3f2f8c0681a",
+      "patch": "54ce0660504531f3d556f35bda3381e98848b53e44266e97f27529cca8411ae3",
+      "excluded_public": [
+        "test/units/galaxy/test_api.py"
+      ],
+      "repo_calls": 23,
+      "version": "0.178.0-alpha.5"
+    },
+    {
       "task": "h06",
       "arm": "baseline",
       "repeated_token_snapshots": 0,
@@ -247,6 +319,18 @@
       "version": "0.178.0-alpha.5"
     },
     {
+      "task": "h06",
+      "arm": "ponytail",
+      "repeated_token_snapshots": 0,
+      "prompt": "cbb208556ca86cf62e1c95dd86a0b5b0c91a4546f68204629205e62cc2bf12ab",
+      "patch": "09dd4862f5052bc29ddaeda7efaf45de31f44552a27ec703bce014561ec45d6f",
+      "excluded_public": [
+        "test/units/plugins/connection/test_winrm.py"
+      ],
+      "repo_calls": 9,
+      "version": "0.178.0-alpha.5"
+    },
+    {
       "task": "h07",
       "arm": "baseline",
       "repeated_token_snapshots": 0,
@@ -264,6 +348,16 @@
       "patch": "237dd11f6abf2d73f0d95f49426abde2a1212f9d185005010bcebbb9dd672844",
       "excluded_public": [],
       "repo_calls": 12,
+      "version": "0.178.0-alpha.5"
+    },
+    {
+      "task": "h07",
+      "arm": "ponytail",
+      "repeated_token_snapshots": 0,
+      "prompt": "23e7307e4438f4c1bdd659689518e2e0ab69943bea4b09679b99f910833fa852",
+      "patch": "63a3686d384bb7d3def4fef525114b9e820a710c704cfaffbf2875f9be3f43c9",
+      "excluded_public": [],
+      "repo_calls": 18,
       "version": "0.178.0-alpha.5"
     },
     {
@@ -291,6 +385,18 @@
       "version": "0.178.0-alpha.5"
     },
     {
+      "task": "h08",
+      "arm": "ponytail",
+      "repeated_token_snapshots": 0,
+      "prompt": "db256d2537efec1810050e5a81bba97e788f82c1f4a61c5289a75e87766d6ad1",
+      "patch": "e8ba8f3b14f9386db9a69d5fb6c4bdc2a0716cd8973de55a1c0354fe58534e0d",
+      "excluded_public": [
+        "openlibrary/tests/solr/test_update_work.py"
+      ],
+      "repo_calls": 20,
+      "version": "0.178.0-alpha.5"
+    },
+    {
       "task": "h09",
       "arm": "baseline",
       "repeated_token_snapshots": 0,
@@ -312,6 +418,18 @@
         "openlibrary/catalog/add_book/tests/test_load_book.py"
       ],
       "repo_calls": 13,
+      "version": "0.178.0-alpha.5"
+    },
+    {
+      "task": "h09",
+      "arm": "ponytail",
+      "repeated_token_snapshots": 0,
+      "prompt": "e32494e1d6ca950e2264df918b7f2317aa9a2eabbbc5b19b312b7388d90d03de",
+      "patch": "985d54d6f264b07f0df10e6595efb5b329d34042c21ae43bf11e4599847e9bde",
+      "excluded_public": [
+        "openlibrary/catalog/add_book/tests/test_load_book.py"
+      ],
+      "repo_calls": 29,
       "version": "0.178.0-alpha.5"
     },
     {
@@ -337,6 +455,16 @@
       "version": "0.178.0-alpha.5"
     },
     {
+      "task": "h10",
+      "arm": "ponytail",
+      "repeated_token_snapshots": 0,
+      "prompt": "0239aecb53a3751e110677831ebcd52e4b609aba58579747f781f3957a372117",
+      "patch": "b29aebb0b846ec3f4865169d0b7b83c3766a864e14e235ad9f075fa8622cb899",
+      "excluded_public": [],
+      "repo_calls": 11,
+      "version": "0.178.0-alpha.5"
+    },
+    {
       "task": "h11",
       "arm": "baseline",
       "repeated_token_snapshots": 0,
@@ -358,6 +486,18 @@
         "openlibrary/plugins/worksearch/tests/test_worksearch.py"
       ],
       "repo_calls": 8,
+      "version": "0.178.0-alpha.5"
+    },
+    {
+      "task": "h11",
+      "arm": "ponytail",
+      "repeated_token_snapshots": 0,
+      "prompt": "89b61941436c95bf72622046ccd3083139c762b83cfbd99e1109897dca952b31",
+      "patch": "ee167c4ca2cb60876fea9591f65c9d25f356bb418f6112872503f75749f28d82",
+      "excluded_public": [
+        "openlibrary/plugins/worksearch/tests/test_worksearch.py"
+      ],
+      "repo_calls": 18,
       "version": "0.178.0-alpha.5"
     },
     {
@@ -386,6 +526,19 @@
       "version": "0.178.0-alpha.5"
     },
     {
+      "task": "h12",
+      "arm": "ponytail",
+      "repeated_token_snapshots": 0,
+      "prompt": "7c98945ad773dd4ae71ab019306cea3d43cb2e693f1d285733b4c29540694fa8",
+      "patch": "88aa75d13c9f91ede13dfdc0263778de01a0d5c38e424cbb83ea5935811223f7",
+      "excluded_public": [
+        "openlibrary/catalog/marc/tests/test_marc_binary.py",
+        "openlibrary/catalog/marc/tests/test_parse.py"
+      ],
+      "repo_calls": 22,
+      "version": "0.178.0-alpha.5"
+    },
+    {
       "task": "h13",
       "arm": "baseline",
       "repeated_token_snapshots": 0,
@@ -407,6 +560,18 @@
         "tests/unit/keyinput/test_keyutils.py"
       ],
       "repo_calls": 10,
+      "version": "0.178.0-alpha.5"
+    },
+    {
+      "task": "h13",
+      "arm": "ponytail",
+      "repeated_token_snapshots": 0,
+      "prompt": "6c8ea27edae9d2daa0da1328f6372666936faf4b13717e298568d47e3d2b5a2e",
+      "patch": "95f0051507d0ef5ef683d5cc5e4d5cc8fefaa08a15e82a94189b2a096fce50dd",
+      "excluded_public": [
+        "tests/unit/keyinput/test_keyutils.py"
+      ],
+      "repo_calls": 20,
       "version": "0.178.0-alpha.5"
     },
     {
@@ -436,6 +601,19 @@
       "version": "0.178.0-alpha.5"
     },
     {
+      "task": "h14",
+      "arm": "ponytail",
+      "repeated_token_snapshots": 0,
+      "prompt": "d636e4e87ad8296c2205bf92bf5014003a15c5c4f56646e85f9093b90b683c8e",
+      "patch": "31cb55cf48e9fe3bc8699fe89b15ac5085c7625893605ecb14381ce318f1e94e",
+      "excluded_public": [
+        "tests/unit/completion/test_models.py",
+        "tests/unit/misc/test_guiprocess.py"
+      ],
+      "repo_calls": 14,
+      "version": "0.178.0-alpha.5"
+    },
+    {
       "task": "h15",
       "arm": "baseline",
       "repeated_token_snapshots": 0,
@@ -457,6 +635,18 @@
         "tests/unit/utils/test_urlutils.py"
       ],
       "repo_calls": 10,
+      "version": "0.178.0-alpha.5"
+    },
+    {
+      "task": "h15",
+      "arm": "ponytail",
+      "repeated_token_snapshots": 0,
+      "prompt": "215df504079aecfc56ddc564c544cf6191d43fae4269e81a653d19a3762ba4a4",
+      "patch": "fdb93c8f9180199943dc9bb76dfcfcb464d23898c9e5151575fa856ba4630c25",
+      "excluded_public": [
+        "tests/unit/utils/test_urlutils.py"
+      ],
+      "repo_calls": 12,
       "version": "0.178.0-alpha.5"
     },
     {
@@ -485,6 +675,20 @@
         "tests/unit/misc/test_guiprocess.py"
       ],
       "repo_calls": 12,
+      "version": "0.178.0-alpha.5"
+    },
+    {
+      "task": "h16",
+      "arm": "ponytail",
+      "repeated_token_snapshots": 0,
+      "prompt": "4396a7bef6a8b26f0bb76714c3fd6fbb4052ebb9c17e2ff67608b172b19598fe",
+      "patch": "3c566df896ed9f3a3f0dac550773f3330a663c790816cef9b24eb68d6534e04b",
+      "excluded_public": [
+        "tests/end2end/features/hints.feature",
+        "tests/end2end/features/spawn.feature",
+        "tests/unit/misc/test_guiprocess.py"
+      ],
+      "repo_calls": 19,
       "version": "0.178.0-alpha.5"
     }
   ]
