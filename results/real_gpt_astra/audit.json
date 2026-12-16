@@ -1,0 +1,491 @@
+{
+  "model": "gpt-6.3-astra",
+  "reasoning_effort": "high",
+  "provider": "Codex CLI via ChatGPT Plus",
+  "actual_api_spend_usd": 0,
+  "tasks": [
+    "h01",
+    "h02",
+    "h03",
+    "h04",
+    "h05",
+    "h06",
+    "h07",
+    "h08",
+    "h09",
+    "h10",
+    "h11",
+    "h12",
+    "h13",
+    "h14",
+    "h15",
+    "h16"
+  ],
+  "arms": [
+    "baseline",
+    "nonhuman"
+  ],
+  "model_runs": 32,
+  "model_calls": 593,
+  "gold_pass": 16,
+  "resolved": {
+    "baseline": 14,
+    "nonhuman": 15
+  },
+  "discarded": [
+    {
+      "task": "h02",
+      "arm": "nonhuman",
+      "cause": "disk guard"
+    },
+    {
+      "task": "h02",
+      "arm": "nonhuman",
+      "cause": "disk guard"
+    },
+    {
+      "task": "h04",
+      "arm": "nonhuman",
+      "cause": "quota"
+    },
+    {
+      "task": "h13",
+      "arm": "baseline",
+      "cause": "quota"
+    }
+  ],
+  "cost_units": "fresh input token equivalents",
+  "standard_usd_per_million": {
+    "fresh": 8,
+    "cached": 0.4,
+    "output": 40
+  },
+  "pricing_source": "https://developers.openai.com/api/docs/models/gpt-6.3-astra",
+  "price_checked": "2026-12-16",
+  "token_definitions": {
+    "in": "input_tokens minus cached_input_tokens",
+    "cw": "cache_write_input_tokens (all zero)",
+    "cr": "cached_input_tokens",
+    "think": "reasoning_output_tokens included in out",
+    "out": "output_tokens",
+    "ctx": "input_tokens including cached input",
+    "cost": "in + 0.05 * cr + 5 * out"
+  },
+  "unavailable_columns": [
+    "tool_result_tok",
+    "tool_use_tok",
+    "text_tok"
+  ],
+  "protocol": {
+    "repetitions": 1,
+    "order": "baseline then nonhuman",
+    "pilot": "h06 included once for each listed arm",
+    "preregistered": false,
+    "skill": "nonhuman v1.2 via AGENTS.md",
+    "container": "linux/amd64, no network",
+    "evaluator": "Local patched SWE-Bench Pro evaluator",
+    "skill_sha256": {
+      "nonhuman": "0d1915ea919dde5cf92df882587953901794563ccbd7aa6f19e4137e127a0471"
+    }
+  },
+  "audit": {
+    "token_mismatches": 0,
+    "subagent_calls": 0,
+    "host_file_calls": 0,
+    "binary_diffs": 0,
+    "public_test_filter": "Edits to public files targeted by the hidden test patch are excluded from grading, following the reference harness.",
+    "h07": "Main repository refs were purged. Two vendor submodules retained refs. Their relative paths were repaired during baseline patch collection and near the start of the nonhuman run. No vendor history queries were observed. Later OpenLibrary preparation also purged submodule refs."
+  },
+  "sha256": {
+    "billed_runs.csv": "8833ba7a1b1d68ab8581b191e3a8bde84bb2d286350cae4dba5f4c459a92d301",
+    "billed_calls.csv": "830557823308f81eea1323474fbc39256a98f3b9b75d451b210b57ed28d46b61",
+    "grades_astra.jsonl": "8d1e029b9ff909522903a36ff6db2c5638e32be1ff0e7e66f1d74aaee6a79b23"
+  },
+  "runs": [
+    {
+      "task": "h01",
+      "arm": "baseline",
+      "repeated_token_snapshots": 0,
+      "prompt": "e26151a9df2c9a6ee4be233a01a09f3ad8fbd952f49c5ef72429ab3c123fc073",
+      "patch": "71dbae5c528c4475daa7790951562ed39b56a67b0a79e08d983c76192f080763",
+      "excluded_public": [
+        "test/units/modules/test_mount_facts.py"
+      ],
+      "repo_calls": 20,
+      "version": "0.178.0-alpha.5"
+    },
+    {
+      "task": "h01",
+      "arm": "nonhuman",
+      "repeated_token_snapshots": 0,
+      "prompt": "e26151a9df2c9a6ee4be233a01a09f3ad8fbd952f49c5ef72429ab3c123fc073",
+      "patch": "df027b2a21a4c329f4d58fef67de3710b2ef1111fa405463a9c074e81f3a0160",
+      "excluded_public": [
+        "test/units/modules/test_mount_facts.py"
+      ],
+      "repo_calls": 12,
+      "version": "0.178.0-alpha.5"
+    },
+    {
+      "task": "h02",
+      "arm": "baseline",
+      "repeated_token_snapshots": 0,
+      "prompt": "e0d5905411ef2434e3a0fc0044356a2a2d693359ef1a2e5c8cd2b052d036cb73",
+      "patch": "2797054fc85fee024f118115e758221f2e1e602d8c21d11a415600f599c1e9ab",
+      "excluded_public": [
+        "test/units/modules/network/f5/test_bigip_message_routing_route.py"
+      ],
+      "repo_calls": 20,
+      "version": "0.178.0-alpha.5"
+    },
+    {
+      "task": "h02",
+      "arm": "nonhuman",
+      "repeated_token_snapshots": 0,
+      "prompt": "e0d5905411ef2434e3a0fc0044356a2a2d693359ef1a2e5c8cd2b052d036cb73",
+      "patch": "8f65af671545dad92b9291792578a920ed6b6320569fea640733671d7147a6bc",
+      "excluded_public": [
+        "test/units/modules/network/f5/test_bigip_message_routing_route.py"
+      ],
+      "repo_calls": 14,
+      "version": "0.178.0-alpha.5"
+    },
+    {
+      "task": "h03",
+      "arm": "baseline",
+      "repeated_token_snapshots": 0,
+      "prompt": "edb41bc7ffc84004e15c0a320eba0bfbe5be072c17d1e22038d5c55823a3b069",
+      "patch": "6363f786ea74e3c6b5247575f8ca0e122eab4b222d700802a46b1b6e3d1536b4",
+      "excluded_public": [
+        "test/units/module_utils/common/text/formatters/test_human_to_bytes.py"
+      ],
+      "repo_calls": 17,
+      "version": "0.178.0-alpha.5"
+    },
+    {
+      "task": "h03",
+      "arm": "nonhuman",
+      "repeated_token_snapshots": 0,
+      "prompt": "edb41bc7ffc84004e15c0a320eba0bfbe5be072c17d1e22038d5c55823a3b069",
+      "patch": "58d9783418dc5fa9508001b7bd37e6c132cb3d75de1cbcb2a1a35de25aefffc5",
+      "excluded_public": [
+        "test/units/module_utils/common/text/formatters/test_human_to_bytes.py"
+      ],
+      "repo_calls": 17,
+      "version": "0.178.0-alpha.5"
+    },
+    {
+      "task": "h04",
+      "arm": "baseline",
+      "repeated_token_snapshots": 0,
+      "prompt": "3df6c7aa3dbf879906385fa77e807d3c258a8bcc6dbd17f26562a2d6a9aee255",
+      "patch": "3dc353df6dccfdafc9ecc54f3e79c1aba8f51fa0958d968e80a0cd96c77efe94",
+      "excluded_public": [
+        "test/units/modules/network/nxos/test_nxos_interfaces.py"
+      ],
+      "repo_calls": 18,
+      "version": "0.178.0-alpha.5"
+    },
+    {
+      "task": "h04",
+      "arm": "nonhuman",
+      "repeated_token_snapshots": 0,
+      "prompt": "3df6c7aa3dbf879906385fa77e807d3c258a8bcc6dbd17f26562a2d6a9aee255",
+      "patch": "41994146a85e3b8c904baf51dc1f26ab6b860f30fbb4029423b4e0c6e914688f",
+      "excluded_public": [
+        "test/units/modules/network/nxos/test_nxos_interfaces.py"
+      ],
+      "repo_calls": 13,
+      "version": "0.178.0-alpha.5"
+    },
+    {
+      "task": "h05",
+      "arm": "baseline",
+      "repeated_token_snapshots": 0,
+      "prompt": "10bf0c4b8778a55a49cdebc551e543d154d2b355ee3f8e29445aa3f2f8c0681a",
+      "patch": "2cb414d24a9f6024490968dd99483d929a34757780d1441523979eca16b4f609",
+      "excluded_public": [
+        "test/units/galaxy/test_api.py"
+      ],
+      "repo_calls": 24,
+      "version": "0.178.0-alpha.5"
+    },
+    {
+      "task": "h05",
+      "arm": "nonhuman",
+      "repeated_token_snapshots": 0,
+      "prompt": "10bf0c4b8778a55a49cdebc551e543d154d2b355ee3f8e29445aa3f2f8c0681a",
+      "patch": "3cf60a43ba708660ef355d0d1c9611b2f399bad300225a1b8b27daa8d7c2cad5",
+      "excluded_public": [
+        "test/units/galaxy/test_api.py"
+      ],
+      "repo_calls": 15,
+      "version": "0.178.0-alpha.5"
+    },
+    {
+      "task": "h06",
+      "arm": "baseline",
+      "repeated_token_snapshots": 0,
+      "prompt": "cbb208556ca86cf62e1c95dd86a0b5b0c91a4546f68204629205e62cc2bf12ab",
+      "patch": "82e79ca327a7b510604789a0ce7fc4a00e659bfbf8ce2097e058f7da02cba638",
+      "excluded_public": [
+        "test/units/plugins/connection/test_winrm.py"
+      ],
+      "repo_calls": 9,
+      "version": "0.178.0-alpha.5"
+    },
+    {
+      "task": "h06",
+      "arm": "nonhuman",
+      "repeated_token_snapshots": 0,
+      "prompt": "cbb208556ca86cf62e1c95dd86a0b5b0c91a4546f68204629205e62cc2bf12ab",
+      "patch": "89f43a919a26042293c4b162bae76eb87b67dd882ed18c136b7b71a5378770dc",
+      "excluded_public": [
+        "test/units/plugins/connection/test_winrm.py"
+      ],
+      "repo_calls": 5,
+      "version": "0.178.0-alpha.5"
+    },
+    {
+      "task": "h07",
+      "arm": "baseline",
+      "repeated_token_snapshots": 0,
+      "prompt": "23e7307e4438f4c1bdd659689518e2e0ab69943bea4b09679b99f910833fa852",
+      "patch": "9f94d6c1a0f08d43152fa5e14b44c70cdd94a137a8554cebba51bfac626dcc43",
+      "excluded_public": [],
+      "repo_calls": 22,
+      "version": "0.178.0-alpha.5"
+    },
+    {
+      "task": "h07",
+      "arm": "nonhuman",
+      "repeated_token_snapshots": 0,
+      "prompt": "23e7307e4438f4c1bdd659689518e2e0ab69943bea4b09679b99f910833fa852",
+      "patch": "237dd11f6abf2d73f0d95f49426abde2a1212f9d185005010bcebbb9dd672844",
+      "excluded_public": [],
+      "repo_calls": 12,
+      "version": "0.178.0-alpha.5"
+    },
+    {
+      "task": "h08",
+      "arm": "baseline",
+      "repeated_token_snapshots": 0,
+      "prompt": "db256d2537efec1810050e5a81bba97e788f82c1f4a61c5289a75e87766d6ad1",
+      "patch": "ec1d5e98462e68ab7e584413104973e7f10eaa9c8506c8b7bd3b08ffc15b1a7d",
+      "excluded_public": [
+        "openlibrary/tests/solr/test_update_work.py"
+      ],
+      "repo_calls": 21,
+      "version": "0.178.0-alpha.5"
+    },
+    {
+      "task": "h08",
+      "arm": "nonhuman",
+      "repeated_token_snapshots": 0,
+      "prompt": "db256d2537efec1810050e5a81bba97e788f82c1f4a61c5289a75e87766d6ad1",
+      "patch": "4f054c7b8f62676670068ba339fa7b845f07a6a616a16e2965654f355488ca0b",
+      "excluded_public": [
+        "openlibrary/tests/solr/test_update_work.py"
+      ],
+      "repo_calls": 12,
+      "version": "0.178.0-alpha.5"
+    },
+    {
+      "task": "h09",
+      "arm": "baseline",
+      "repeated_token_snapshots": 0,
+      "prompt": "e32494e1d6ca950e2264df918b7f2317aa9a2eabbbc5b19b312b7388d90d03de",
+      "patch": "d1e87b07a8a483959bfc4de719597e64a080683bd2ae52e99cc5b734eb83bb97",
+      "excluded_public": [
+        "openlibrary/catalog/add_book/tests/test_load_book.py"
+      ],
+      "repo_calls": 33,
+      "version": "0.178.0-alpha.5"
+    },
+    {
+      "task": "h09",
+      "arm": "nonhuman",
+      "repeated_token_snapshots": 0,
+      "prompt": "e32494e1d6ca950e2264df918b7f2317aa9a2eabbbc5b19b312b7388d90d03de",
+      "patch": "1028beaaaf9eab561b00adff35669ec4aba39de83fc27c90b67983ce7f473d40",
+      "excluded_public": [
+        "openlibrary/catalog/add_book/tests/test_load_book.py"
+      ],
+      "repo_calls": 13,
+      "version": "0.178.0-alpha.5"
+    },
+    {
+      "task": "h10",
+      "arm": "baseline",
+      "repeated_token_snapshots": 0,
+      "prompt": "0239aecb53a3751e110677831ebcd52e4b609aba58579747f781f3957a372117",
+      "patch": "0aef1f20de2dcf7f64301c113a5ceef74e50fab8f69f6800f50fcc6c3df5d230",
+      "excluded_public": [
+        "openlibrary/plugins/upstream/tests/test_utils.py"
+      ],
+      "repo_calls": 13,
+      "version": "0.178.0-alpha.5"
+    },
+    {
+      "task": "h10",
+      "arm": "nonhuman",
+      "repeated_token_snapshots": 0,
+      "prompt": "0239aecb53a3751e110677831ebcd52e4b609aba58579747f781f3957a372117",
+      "patch": "72a81a875ec51def4d7b6130a270e76a4f188d0aa9186d1e6e984088c11ab3b3",
+      "excluded_public": [],
+      "repo_calls": 10,
+      "version": "0.178.0-alpha.5"
+    },
+    {
+      "task": "h11",
+      "arm": "baseline",
+      "repeated_token_snapshots": 0,
+      "prompt": "89b61941436c95bf72622046ccd3083139c762b83cfbd99e1109897dca952b31",
+      "patch": "e6d068e538760cfbe603df0d8f3c17425ec360c3e9fee8a4bbcce3e3af55a890",
+      "excluded_public": [
+        "openlibrary/plugins/worksearch/tests/test_worksearch.py"
+      ],
+      "repo_calls": 17,
+      "version": "0.178.0-alpha.5"
+    },
+    {
+      "task": "h11",
+      "arm": "nonhuman",
+      "repeated_token_snapshots": 0,
+      "prompt": "89b61941436c95bf72622046ccd3083139c762b83cfbd99e1109897dca952b31",
+      "patch": "4838a89f4ed78ef507337bf2db56ca263dfdfe76dc32a68e6b53e3acf6f762e3",
+      "excluded_public": [
+        "openlibrary/plugins/worksearch/tests/test_worksearch.py"
+      ],
+      "repo_calls": 8,
+      "version": "0.178.0-alpha.5"
+    },
+    {
+      "task": "h12",
+      "arm": "baseline",
+      "repeated_token_snapshots": 0,
+      "prompt": "7c98945ad773dd4ae71ab019306cea3d43cb2e693f1d285733b4c29540694fa8",
+      "patch": "3edfd4be305067acea6bf69cb4e95814881a55aaa543167ce764d5a7be1b55ed",
+      "excluded_public": [
+        "openlibrary/catalog/marc/tests/test_marc_binary.py",
+        "openlibrary/catalog/marc/tests/test_parse.py"
+      ],
+      "repo_calls": 23,
+      "version": "0.178.0-alpha.5"
+    },
+    {
+      "task": "h12",
+      "arm": "nonhuman",
+      "repeated_token_snapshots": 0,
+      "prompt": "7c98945ad773dd4ae71ab019306cea3d43cb2e693f1d285733b4c29540694fa8",
+      "patch": "27402ea91f3d7218c84a32c00bdf82d69e2946d0e04eb0f9ec86c0c0ce46625f",
+      "excluded_public": [
+        "openlibrary/catalog/marc/tests/test_parse.py"
+      ],
+      "repo_calls": 15,
+      "version": "0.178.0-alpha.5"
+    },
+    {
+      "task": "h13",
+      "arm": "baseline",
+      "repeated_token_snapshots": 0,
+      "prompt": "6c8ea27edae9d2daa0da1328f6372666936faf4b13717e298568d47e3d2b5a2e",
+      "patch": "4c2594b93860a4e093374a0025568e1ff08f06d2be51a9b69042ee4a81cc1485",
+      "excluded_public": [
+        "tests/unit/keyinput/test_keyutils.py"
+      ],
+      "repo_calls": 25,
+      "version": "0.178.0-alpha.5"
+    },
+    {
+      "task": "h13",
+      "arm": "nonhuman",
+      "repeated_token_snapshots": 0,
+      "prompt": "6c8ea27edae9d2daa0da1328f6372666936faf4b13717e298568d47e3d2b5a2e",
+      "patch": "4fb9e3a90868a5a8c38ed8490257fdd634c57a328052918bfbac6900b9685ccd",
+      "excluded_public": [
+        "tests/unit/keyinput/test_keyutils.py"
+      ],
+      "repo_calls": 10,
+      "version": "0.178.0-alpha.5"
+    },
+    {
+      "task": "h14",
+      "arm": "baseline",
+      "repeated_token_snapshots": 0,
+      "prompt": "d636e4e87ad8296c2205bf92bf5014003a15c5c4f56646e85f9093b90b683c8e",
+      "patch": "431e4092d85acc5acc696929c46e2343fef7139cec55fdc48f43dabe45e33734",
+      "excluded_public": [
+        "tests/unit/completion/test_models.py",
+        "tests/unit/misc/test_guiprocess.py"
+      ],
+      "repo_calls": 14,
+      "version": "0.178.0-alpha.5"
+    },
+    {
+      "task": "h14",
+      "arm": "nonhuman",
+      "repeated_token_snapshots": 1,
+      "prompt": "d636e4e87ad8296c2205bf92bf5014003a15c5c4f56646e85f9093b90b683c8e",
+      "patch": "6c9db07b4e470e21010064e3654ea00dd9a39f3737589bcddcae7c1b409f0d27",
+      "excluded_public": [
+        "tests/unit/completion/test_models.py",
+        "tests/unit/misc/test_guiprocess.py"
+      ],
+      "repo_calls": 38,
+      "version": "0.178.0-alpha.5"
+    },
+    {
+      "task": "h15",
+      "arm": "baseline",
+      "repeated_token_snapshots": 0,
+      "prompt": "215df504079aecfc56ddc564c544cf6191d43fae4269e81a653d19a3762ba4a4",
+      "patch": "8e7215316cbdc684236503e4111f5d2e5818c77ca45c75b081892e1a5bc504a8",
+      "excluded_public": [
+        "tests/unit/utils/test_urlutils.py"
+      ],
+      "repo_calls": 11,
+      "version": "0.178.0-alpha.5"
+    },
+    {
+      "task": "h15",
+      "arm": "nonhuman",
+      "repeated_token_snapshots": 0,
+      "prompt": "215df504079aecfc56ddc564c544cf6191d43fae4269e81a653d19a3762ba4a4",
+      "patch": "2386fcaa8b2ee473c3f387157e1a1489df760d1415bab37a7a707b0bebf83fcd",
+      "excluded_public": [
+        "tests/unit/utils/test_urlutils.py"
+      ],
+      "repo_calls": 10,
+      "version": "0.178.0-alpha.5"
+    },
+    {
+      "task": "h16",
+      "arm": "baseline",
+      "repeated_token_snapshots": 0,
+      "prompt": "4396a7bef6a8b26f0bb76714c3fd6fbb4052ebb9c17e2ff67608b172b19598fe",
+      "patch": "a879cbbb81d6e884c1d295d7cf414e3cbd58d5e8da4f9deea3ebda2ddd7771f7",
+      "excluded_public": [
+        "tests/end2end/features/hints.feature",
+        "tests/end2end/features/spawn.feature",
+        "tests/unit/misc/test_guiprocess.py"
+      ],
+      "repo_calls": 19,
+      "version": "0.178.0-alpha.5"
+    },
+    {
+      "task": "h16",
+      "arm": "nonhuman",
+      "repeated_token_snapshots": 0,
+      "prompt": "4396a7bef6a8b26f0bb76714c3fd6fbb4052ebb9c17e2ff67608b172b19598fe",
+      "patch": "152a965df6b6f200b0ee27e3fd56680b49eec5db0decc38a2e9b3ae9d67dd033",
+      "excluded_public": [
+        "tests/end2end/features/hints.feature",
+        "tests/end2end/features/spawn.feature",
+        "tests/unit/misc/test_guiprocess.py"
+      ],
+      "repo_calls": 12,
+      "version": "0.178.0-alpha.5"
+    }
+  ]
+}
