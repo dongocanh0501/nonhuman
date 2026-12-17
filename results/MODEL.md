@@ -5,6 +5,12 @@
 > measured shares in section 2 are unaffected, because the carried thinking was already counted under growth. The
 > lever estimates further down price thinking at 5 per token and so understate it by about a quarter. This document
 > uses the older cache-read weight of 0.1; Claude Opus 5.5 charges 0.05.
+>
+> Correction, 2026-12-17: Formal verification in Lean 4.29.1 (`../proofs/AgenticCostMath.lean`, 20 theorems, zero `sorry`)
+> caught two indexing errors in Section 1 below: (1) the prefix term is `P·(w_c·u + r_c·(N − u))`, not `P·(w_c·u + r_c·N)`
+> (which double-counted `r_c·u·P` on call 1), and (2) when `Δ_i` is what call `i` appends after call `i`, the growth sum
+> runs over `i = 1..N−1` with `w_c + r_c·(N − 1 − i)` (the final call's output is never cached; see `off_by_one_gap`).
+> Both are fixed in the root `README.md`; the historical Nov 26 text below is preserved verbatim for provenance.
 
 Source data: per-call `usage` from the subagent transcripts of the north-star A/B (`billed.py` →
 `billed_calls.csv`, `billed_runs.csv`, `billed_decomposition.md`). Prices relative to base input = 1:
