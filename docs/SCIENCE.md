@@ -314,7 +314,16 @@ However, **not all deterministic filters have meaningful bill headroom**. Classi
 
 **Two engineering conclusions follow directly from combining this table with Theorem 15b (`ε / p < ΔC / C_p`):**
 1. **Do NOT bundle or clone RTK inside `nonhuman`:** A `3.9%–4.8%` theoretical ceiling (`< 3%` on Opus) leaves almost zero margin for RTK's documented failure modes (over-aggressive stacktrace truncation forcing retry loops `+ΔN`, SQLite recall failures inside read-only OS/Docker sandboxes, and native `Read`/`Grep` bypass). Even a `4%` silent failure rate (`1` extra failed task per `25`) makes lossy shell filtering net negative in `E[C]/p`.
-2. **Where the real `15%–42%` untapped tool-result mass lives:** Not in `pytest` (`0.9%`) or `git status` (`0.8%`), but in **`code_read` (`67.1%` of all tool bytes)**. Structural code navigation (targeted line ranges, AST/LSP symbol outlines, `nonhuman`'s locate-first rule) attacks an order-of-magnitude larger surface than shell output compression.
+2. **Where the real `15%–42%` untapped tool-result mass lives — and why `nonhuman v1.2` already approaches the floor:** Inspecting all `214` `code_read` calls in `r13 nonhuman` reveals **`93.5%` (`200/214`) are already targeted line ranges (`median 86` lines)** — `nonhuman v1.2` already cut `code_read` bytes by `-28.0%` (`1,445kB → 1,040kB`) and read calls by `-33.7%` (`323 → 214`), leaving only `14` whole-file reads across 16 repositories. Adding extra language-specific AST/outline round-trips risks adding `+1` call without meaningful byte headroom.
+
+### 5. Empirical Test of Proactive Mid-Run Clean Restart / Compaction — The Re-Derivation Tax (`r15`)
+
+To test whether mid-run context resets can cut quadratic growth or rescue failing runs, we executed a controlled zero-leakage **Clean Restart ablation (`r15`)** on the 5 heaviest/failing `>15`-turn tasks of DeepSeek 1214 (`h01, h04, h05, h08, h12` — `66.0%` of total 16-task `r13 nonhuman` spend; full report: [`results/ablation_clean_restart/RESULT.md`](../results/ablation_clean_restart/RESULT.md)):
+
+- **Protocol:** Phase 1 runs `nonhuman v1.2` (`--max-turns 15`); upon hitting turn 15, a 1-shot zero-tool handoff call distills `<350` words of factual state + live `/app` `git diff`, and Phase 2 resumes in a fresh context (`ctx0 ≈ 5.8k`, `--max-turns 60`) in the same container. All 3 phases are billed honestly (`5/5` fresh `gold` controls passed).
+- **Result (`REJECT` proactive mid-run restart):** Cache reads fell **`-20.2%`** (`15.33M → 12.24M`), yet total cost jumped **`+26.9%` (`1.269×`, `2,179.0k → 2,764.6k`)**, losing on **`4/5` tasks** (`h05` blew up `2.596×`; only the `53`-call marathon `h04` saved `-12.8%`) and rescuing **`0/2` failures** (`3/5 → 3/5` resolved).
+- **The Re-Derivation Tax:** Idealized compaction math (Theorem 5) assumes `ΔN = 0, Δin = 0, Δh = 0` post-reset. In reality, wiping context triggered **`+63.6%` fresh re-reads (`+160.7k` at `1×`)**, **`+47.5%` calls (`183 → 270`)**, and **`+30.1%` output/thinking (`+486.8k` units at `4×`)** — a **`+647.5k` Re-Derivation Tax** that crushed **`+61.8k`** of cache-read savings by **`10.5×`** (and still loses **`+20.2%`–`+21.1%`** when re-priced at Opus/Gemini/Astra `r_c = 0.05, w_o = 5`, barely breaking even at `-0.7%` even on GLM-5.4 `r_c = 0.186`).
+- **Operational Law:** Never proactively reset or compact mid-run for token savings; reserve compaction/restart strictly for hard context limits or `2×` long-context pricing cliffs (`>200k–272k` tokens).
 
 ---
 
@@ -339,14 +348,16 @@ Every coding agent stack optimizes along **four orthogonal, multiplicative layer
 3. **Stateful vs. Stateless Retries (Theorem 7):** Generalize i.i.d. stateless retries to **in-session error-feedback retries** where attempt `2` inherits context `C_1 + δ_err` with conditional resolve rate `p_2 > p_1`, deriving the exact cutoff between *continue debugging in-session* vs. *fresh restart* (attacking the `1.62×` failure tax).
 4. **Empirical Calibration of Unmeasured Theorems (Thms 5, 6, 8–13):** Compaction EOQ, mid-session model switching, two-stage cascades, and live subagent handoff quality `p'/p` await direct controlled SWE-Bench Pro measurement (`0` compactions and `0` subagent spawns occurred in the single-agent baseline corpus).
 
-### 2. High-Leverage Experimental Roadmap (100% Harness- & Provider-Agnostic)
+### 2. High-Leverage Next Frontiers (Beyond Freezing `SKILL.md v1.2`)
 
-| Priority | Experiment | Scientific Question Tested | Projected Spend |
+Four independent negative ablations/ceilings (`v1.3-rc` math-in-prompt `+15.6%`, cold same-model subagents `0%–22%` wins, shell output filter ceiling `<4.8%`, and Clean Restart `+26.9%` Re-Derivation Tax) plus `93.5%` ranged `code_read` saturation confirm that **`nonhuman v1.2` as a pure Layer-4 behavioral skill is near its Pareto optimum and should be frozen**. Genuine remaining headroom lies **outside** tweaking prompt prose:
+
+| Priority | Frontier / Experiment | Scientific Question Tested | Projected Spend |
 |---|---|---|---|
-| **P1** | **In-Session Debug vs. Fresh Restart Threshold** (DeepSeek 1214 on hard/failing tasks `h01, h05, h10, h12`) | Empirically measure stateful retry dynamics and find the exact turn/context cutoff where restarting cleanly beats continued debugging inside a polluted context (attacking the `1.23×–1.93×` failure tax; works on every harness/provider). | `~$1–$2` |
-| **P2** | **Structural Code Navigation (`code_read` Compression via AST/LSP Outline)** on SWE-Bench Pro | Directly targets the **`67.1%` `code_read` tool-byte mass** (`15%–42%` of bill) with `μ = 0, ε = 0`, where shell-only filters like RTK cannot reach. | `~$2–$4` |
-| **P3** | **High-`r_c` Regime Test — GLM-5.4 (`r_c = 0.186`)** (2-task smoke probe `~$2.5`, then 16 tasks) | First frontier test where cache-read weight is `3.7×–9.3×` higher (`64%` of bill), testing quadratic savings amplification and Theorem 10's shift toward same-model subagent viability. | `$2.5` probe / `~$32–$40` full |
-| **P4** | **Optional Live 2×2 Ablation: RTK × `nonhuman`** (DeepSeek 1214, 2 new arms paired against `r13`) | Empirically verify Theorem 15b and measure whether real RTK billed-cost savings stay near the `3.9%` theoretical ceiling or turn negative from truncation retries. | `~$2` |
+| **P1** | **Layer 1 + Layer 4 Oracle-Gated Escalation Cascade (Theorem 8)** — DeepSeek 1214 + `nonhuman` (`$0.062`/task) escalating only failing runs to Hydrogen/Opus + `nonhuman` | Can a deterministic-oracle cascade push 16-task SWE-Bench Pro to `16/16` at `~$0.18/resolved` (`3.5×–11×` cheaper than single flagship)? Measure real false-acceptance leak `1 − π` (`Theorem 8b`). | `~$0–$2` *(mostly computable from existing logs + local-test audit)* |
+| **P2** | **Multi-Session "Next Agent" Compounding Benchmark** (Agent A writes code in `nonhuman` vs verbose baseline → fresh Agent B maintains/extends Agent A's code) | Directly tests `nonhuman`'s founding philosophy (*"optimise for the next agent"*): does `nonhuman`-authored code reduce downstream maintenance tokens without harming accuracy? | `~$2–$4` |
+| **P3** | **High-`r_c` Regime Validation — GLM-5.4 (`r_c = 0.186`)** (2-task smoke probe `~$2.5`, then 16 tasks) | First frontier test where cache-read weight is `3.7×–9.3×` higher (`64%` of bill), testing quadratic savings amplification and Theorem 10's crossover. | `$2.5` probe / `~$32–$40` full |
+| **P4** | **Multi-Seed Variance Audit (`n = 3`)** on DeepSeek 1214 | Quantify run-to-run variance on `h01`–`h16` to address the `n = 1` limitation for publication rigor. | `~$2–$3` |
 
 ---
 
@@ -356,7 +367,7 @@ Every coding agent stack optimizes along **four orthogonal, multiplicative layer
   - [`proofs/AgenticCostMath.lean`](../proofs/AgenticCostMath.lean) · [`proofs/SubagentCostMath.lean`](../proofs/SubagentCostMath.lean) · [`proofs/verify_lean.py`](../proofs/verify_lean.py) — 29 Lean 4.29.1 theorems (`Rat`, zero `sorry`)
   - [`scripts/audit_science.py`](../scripts/audit_science.py) — reproducible quantitative audit & counterfactual subagent replay
   - [`README.md`](../README.md) · [`FAILURE_MODES.md`](../FAILURE_MODES.md) · [`results/MODEL.md`](../results/MODEL.md)
-  - Held-out SWE-Bench Pro reports: [Opus 5.5](../results/real/README.md) · [Gemini 4 Neon](../results/real_gemini_neon/RESULT.md) · [Gemini 4 Hydrogen](../results/real_gemini_hydrogen/RESULT.md) · [DeepSeek 1214](../results/real_deepseek_1214/RESULT.md) · [GPT-6.3 Astra](../results/real_gpt_astra/RESULT.md) · [`v1.3-rc` Negative Ablation](../results/ablation_v13_math/RESULT.md)
+  - Held-out SWE-Bench Pro reports: [Opus 5.5](../results/real/README.md) · [Gemini 4 Neon](../results/real_gemini_neon/RESULT.md) · [Gemini 4 Hydrogen](../results/real_gemini_hydrogen/RESULT.md) · [DeepSeek 1214](../results/real_deepseek_1214/RESULT.md) · [GPT-6.3 Astra](../results/real_gpt_astra/RESULT.md) · [`v1.3-rc` Math-in-Prompt Ablation](../results/ablation_v13_math/RESULT.md) · [`r15` Clean-Restart Ablation](../results/ablation_clean_restart/RESULT.md)
 - **External Literature:**
   - Snell et al. (2024), *Scaling LLM Test-Time Compute Optimally can be More Effective than Scaling Model Parameters*
   - Zhou et al., *When More Thinking Hurts: Overthinking in LLM Test-Time Compute Scaling*

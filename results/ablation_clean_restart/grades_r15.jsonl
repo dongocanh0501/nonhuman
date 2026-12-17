@@ -1,0 +1,10 @@
+{"task": "h01", "arm": "nonhuman", "run": "r15", "f2p": [48, 48], "p2p": [0, 0], "patch_lines": 640, "resolved": true, "graded": true}
+{"task": "h01", "arm": "gold", "run": "r0", "f2p": [48, 48], "p2p": [0, 0], "patch_lines": 665, "resolved": true, "graded": true}
+{"task": "h04", "arm": "nonhuman", "run": "r15", "f2p": [5, 5], "p2p": [0, 0], "patch_lines": 769, "resolved": true, "graded": true}
+{"task": "h04", "arm": "gold", "run": "r0", "f2p": [5, 5], "p2p": [0, 0], "patch_lines": 500, "resolved": true, "graded": true}
+{"task": "h05", "arm": "nonhuman", "run": "r15", "f2p": [8, 17], "p2p": [41, 41], "patch_lines": 291, "resolved": false, "graded": true}
+{"task": "h05", "arm": "gold", "run": "r0", "f2p": [17, 17], "p2p": [41, 41], "patch_lines": 444, "resolved": true, "graded": true}
+{"task": "h08", "arm": "nonhuman", "run": "r15", "f2p": [11, 11], "p2p": [0, 0], "patch_lines": 764, "resolved": true, "graded": true}
+{"task": "h08", "arm": "gold", "run": "r0", "f2p": [11, 11], "p2p": [0, 0], "patch_lines": 577, "resolved": true, "graded": true}
+{"task": "h12", "arm": "nonhuman", "run": "r15", "f2p": [9, 11], "p2p": [40, 53], "patch_lines": 636, "resolved": false, "graded": true}
+{"task": "h12", "arm": "gold", "run": "r0", "f2p": [11, 11], "p2p": [53, 53], "patch_lines": 1438, "resolved": true, "graded": true}
