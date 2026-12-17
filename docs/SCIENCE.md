@@ -1,6 +1,6 @@
 # The Science of Agentic Coders: Invariant Axioms, Multi-Agent Economics, and Empirical Laws
 
-> **Scope & Empirical Grounding:** This monograph establishes a model-agnostic scientific foundation for `nonhuman` and agentic coding optimization in general. It integrates **(1)** **352+ controlled empirical runs** (`240` held-out SWE-Bench Pro runs across 5 frontier models and 3 harnesses, `48` Opus pilot runs, `48` Nov 25 DeepSeek runs, `16` `v1.3-rc` negative-ablation runs, and `60+` hidden-security fixture runs; `4,500+` call-level API records), **(2)** **27 machine-checked Lean 4.29.1 theorems** ([`proofs/AgenticCostMath.lean`](../proofs/AgenticCostMath.lean) & [`proofs/SubagentCostMath.lean`](../proofs/SubagentCostMath.lean), verified via `python3 proofs/verify_lean.py` with zero `sorry` and zero external imports), **(3)** reproducible empirical audit and counterfactual replay ([`scripts/audit_science.py`](../scripts/audit_science.py)), and **(4)** foundational systems and scaling-law literature (Prefill/Decode roofline physics, Snell et al., Zhou et al., Anthropic Multi-Agent Systems, Kim/Google/MIT *Scaling Agent Systems*, Manus Context Engineering, and Chroma Context Rot).
+> **Scope & Empirical Grounding:** This monograph establishes a model-agnostic scientific foundation for `nonhuman` and agentic coding optimization in general. It integrates **(1)** **352+ controlled empirical runs** (`240` held-out SWE-Bench Pro runs across 5 frontier models and 3 harnesses, `48` Opus pilot runs, `48` Nov 25 DeepSeek runs, `16` `v1.3-rc` negative-ablation runs, and `60+` hidden-security fixture runs; `4,500+` call-level API records), **(2)** **29 machine-checked Lean 4.29.1 theorems** ([`proofs/AgenticCostMath.lean`](../proofs/AgenticCostMath.lean) & [`proofs/SubagentCostMath.lean`](../proofs/SubagentCostMath.lean), verified via `python3 proofs/verify_lean.py` with zero `sorry` and zero external imports), **(3)** reproducible empirical audit and counterfactual replay ([`scripts/audit_science.py`](../scripts/audit_science.py)), and **(4)** foundational systems and scaling-law literature (Prefill/Decode roofline physics, Snell et al., Zhou et al., Anthropic Multi-Agent Systems, Kim/Google/MIT *Scaling Agent Systems*, Manus Context Engineering, and Chroma Context Rot).
 
 ---
 
@@ -12,9 +12,10 @@ A durable **Body of Science** separates **model-specific artifacts** from **phys
 
 1. **Ten Timeless Axioms survive arbitrary intelligence scaling:** Hardware roofline physics (`w_o > w_i > r_c > 0`), append-only prefix causality (`O(N^2)` history growth), POMDP exploration entropy (`r_log = 0.71–0.93` across 4 labs), renewal task cost (`E[C]/p`), entry-prevention dominance, finite attention signal-to-noise, action-space vs. meta-cognitive control separation, marginal thinking break-even, subagent prefix-isolation economics, and centralized ground-truth verification.
 2. **Unit token price is an illusion; behavioral token density rules:** On identical SWE-Bench Pro tasks (`h01`–`h16`), GPT-6.3 Astra (`$8/1M` input — `2.67×` pricier per token than Gemini 4 Neon's `$3/1M`) costs **`3.3×` less per resolved task** (`$0.607` vs. `$2.020` under `nonhuman`) because its behavioral token volume is `9.5×` smaller (`71.1k` vs. `673.3k` units).
-3. **Subagents are not universally cheaper — they obey a strict 6-term break-even equation (Theorems 9–13):** Counterfactual replay across `4,500+` real SWE-Bench Pro calls shows that spawning a **cold, same-model subagent** loses money on **`81%–100%`** of exploration blocks on Opus (`0%` wins), Astra (`0%–19%`), and Hydrogen (`0%–22%`). Switching to a **lean, cheap read-only scout** (`μ ≤ 0.5`, `P_sub ≤ 6k`) flips the win rate to **`100%` across all 4 models** — *unless* the subagent exceeds the parent's KV-cache TTL (`>5 min`), which collapses Opus back down to **`15.6%` wins** (`24` full parent turns wiped out by a single TTL expiry, Theorem 12).
-4. **Formal math derives rules offline; pasting it into prompts loses money:** Embedding the proved Lean 4 objective inside `SKILL.md` (`v1.3-rc`) increased cost `+15.6%` (`1.156×`, 95% CI `1.052–1.297`) on DeepSeek 1214, driven `69.3%` by `+21.9%` thinking inflation — echoing Sonnet v1 (`"think in terse notes"` → `+27%` thinking). Control must target *action-space mechanics*, never *meta-reasoning*.
-5. **Optimization decomposes into four orthogonal, multiplicative layers:** Model/Effort Routing × Harness/KV-Cache Engineering × Subagent Topology × Behavioral Skill (`nonhuman`). Each layer owns a distinct algebraic term of the master cost equation.
+3. **Subagents are practically constrained by harness fragmentation and competence uncertainty (Theorems 9–15):** Counterfactual replay across `4,500+` real SWE-Bench Pro calls shows that spawning a **cold, same-model subagent** loses money on **`81%–100%`** of exploration blocks on Opus (`0%` wins), Astra (`0%–19%`), and Hydrogen (`0%–22%`). While a **lean, cheap read-only scout** (`μ ≤ 0.5`, `P_sub ≤ 6k`) flips counterfactual wins to `100%` (unless Parent TTL expires, collapsing Opus to `15.6%`), in practice most harnesses lack per-subagent model/effort routing, many providers lack cheaper tiers, and unknown scout competence `q_ok` + silent-error rate `ε` strictly bind viability (`q_ok > C_sub / C_in` and `ε / p < ΔC / C_p`, **Theorems 15a–15b**). Consequently, **deterministic pre-filtering + lean single-agent action-space rules strictly dominate weak-LLM scouting** on harness-agnostic reliability.
+4. **Shell output filters (e.g., RTK) face a sharp empirical ceiling (`2%–4.8%` of total bill under `nonhuman`):** Classifying `1,217` real SWE-Bench Pro Bash calls (`r13`) plus Opus 5.5 native tool telemetry shows **`64.5%–67.1%`** of tool-result bytes are incompressible source-code reads (`code_read`), while `pytest`/`git`/`grep` combined account for only **`5.6%–6.9%`** of total bill (`< 8.2%` for *all* tools combined on Opus). Even an idealized `70%` lossless filter saves at most **`3.9%–4.8%`** (`0.4%–0.5%` for a safe `>8KB` spill guard) — leaving almost zero safety margin against silent truncation failures under **Theorem 15b** (`ε / p < 0.048`).
+5. **Formal math derives rules offline; pasting it into prompts loses money:** Embedding the proved Lean 4 objective inside `SKILL.md` (`v1.3-rc`) increased cost `+15.6%` (`1.156×`, 95% CI `1.052–1.297`) on DeepSeek 1214, driven `69.3%` by `+21.9%` thinking inflation — echoing Sonnet v1 (`"think in terse notes"` → `+27%` thinking). Control must target *action-space mechanics*, never *meta-reasoning*.
+6. **Optimization decomposes into four orthogonal, multiplicative layers:** Model/Effort Routing × Harness/KV-Cache Engineering × Subagent Topology × Behavioral Skill (`nonhuman`). Each layer owns a distinct algebraic term of the master cost equation.
 
 ---
 
@@ -167,7 +168,7 @@ Mining the exact billing channels (`uncached in+cw`, `cache read cr`, `visible o
 
 Single-agent optimization (`nonhuman v1.2`) attacks `N`, `δ_i`, and `o_k` inside one context window. What happens when an agent or harness introduces **subagents**?
 
-### 1. Exact Closed-Form Delegation Economics (Lean 4 Theorems 9–14)
+### 1. Exact Closed-Form Delegation Economics (Lean 4 Theorems 9–15)
 
 Consider a parent agent at context size `C_p` with `R` turns remaining after an exploratory or modular sub-task `S`. Compare:
 - **Option A (Inline Execution):** The parent executes `k` calls inside its own context, incurring raw observation growth `Δ_raw` and internal work cost `C_work`, then re-reads `Δ_raw` across all `R` remaining turns:
@@ -175,7 +176,7 @@ Consider a parent agent at context size `C_p` with `R` turns remaining after an 
 - **Option B (Subagent Delegation):** The parent spends `1` orchestration call (brief `b`, output `y_orch`) and receives a compressed result `σ = ρ · Δ_raw` (`ρ ∈ (0, 1]` is the compression ratio), re-reading `b + ρ · Δ_raw` over `R` turns. The subagent runs `m` calls at relative model price `μ = \text{price}_{\text{sub}} / \text{price}_{\text{parent}}` with prefix `P_sub` (cold share `u_s`), internal work `C_work,sub`, and wall-clock duration `τ_sub`. If `τ_sub > \text{TTL}_{\text{parent}}` (`ttl = 1`), the parent pays a full KV-cache rewrite penalty `(w_c − r_c) C_p` upon wake-up:
   $$C_{\text{sub}} = r_c C_p + w_c(b + \rho\Delta_{\text{raw}}) + w_o y_{\text{orch}} + R \cdot r_c(b + \rho\Delta_{\text{raw}}) + \mu P_{\text{sub}}\big(w_c u_s + r_c(m - u_s)\big) + \mu C_{\text{work,sub}} + \text{ttl}\cdot(w_c - r_c)C_p$$
 
-All seven theorems below are formally machine-checked in Lean 4.29.1 in [`proofs/SubagentCostMath.lean`](../proofs/SubagentCostMath.lean):
+All nine theorems below are formally machine-checked in Lean 4.29.1 in [`proofs/SubagentCostMath.lean`](../proofs/SubagentCostMath.lean):
 
 #### Theorem 9 (`subagent_net_saving` — Exact 6-Term Subagent Cost Identity)
 $$
@@ -228,6 +229,16 @@ $$
 
 Cutting turns `N` and context growth `g` shrinks stochastic eviction spend quadratically in `N` (and cubically whenever per-step hazard `q_k` itself rises with turn latency or context size), explaining why `nonhuman` cut Gemini Hydrogen's eviction surcharge from `+14.96%` down to `+6.22%`.
 
+#### Theorem 15a & 15b (`competence_fallback_breakeven`, `silent_error_ceiling` — Why Cheap Scouts & Lossy Filters Fail in Practice)
+Even when a cheaper tier (`μ < 1`) exists on a given harness and provider, the main agent **cannot observe a priori** whether the weaker model has sufficient domain/codebase expertise (`q_ok`) for a specific subtask. Two strict bounds govern *any* uncertain delegation or lossy output filter:
+
+1. **Detected Fallback Bound (`competence_fallback_breakeven`):** Even with 100% detection of incomplete scout output (falling back to inline cost `C_in` with probability `1 − q_ok`, zero silent errors), delegation beats staying inline if and only if:
+   $$C_{\text{sub}} + (1 - q_{\text{ok}}) C_{\text{in}} < C_{\text{in}} \iff q_{\text{ok}} > \frac{C_{\text{sub}}}{C_{\text{in}}}$$
+2. **Silent-Error Ceiling (`silent_error_ceiling`):** If a weaker subagent *or* an aggressive lossy output filter (such as RTK) saves `ΔC` on a run of baseline cost `C_p` while introducing a silent failure probability `ε` (`p → p − ε > 0`), renewal cost `E[C]/p` improves if and only if:
+   $$\frac{C_p - \Delta C}{p - \varepsilon} < \frac{C_p}{p} \iff \frac{\varepsilon}{p} < \frac{\Delta C}{C_p}$$
+
+> **Practical Implication (Why Subagent Cost Optimization Is Mostly a Harness Trap):** In production, many harnesses cannot pick a separate subagent model or reasoning effort, single-tier providers lack a `μ ≪ 1` tier, and `q_ok` is unobservable. Thus Theorems 9–15 function in practice less as a prescription to "spawn subagents for savings" and more as a **formal boundary condition showing why naive subagent spawning loses money** unless harness-level prefix stripping, TTL keepalive, and oracle-verified outputs are all engineered together.
+
 ---
 
 ### 2. Empirical Counterfactual Replay on 4,500+ Real SWE-Bench Pro Calls
@@ -278,6 +289,33 @@ flowchart TD
     Q3 -- "Yes" --> SCOUT
 ```
 
+### 4. The Deterministic Compression Hierarchy & Empirical Ceiling of Shell Output Filters (RTK / SpillGuard)
+
+Because weak-LLM scouting suffers from harness dependence, prefix tax (`P_sub > 0`), TTL risk (`τ > 0`), and unobservable competence (`ε > 0`), the universal **harness- and provider-agnostic** hierarchy for context compression is strictly ordered:
+
+$$
+\textbf{Deterministic Pre-Filter (}\mu = 0,\, P_{\text{sub}} = 0,\, \varepsilon = 0\textbf{)} \;\succ\; \textbf{Targeted Inline Read (Expert Model, }\texttt{nonhuman}\textbf{)} \;\succ\; \textbf{Subagent Delegation (Oracle-Verified / Wall-Clock Only)}
+$$
+
+However, **not all deterministic filters have meaningful bill headroom**. Classifying all `1,217` real Bash tool calls across `32` held-out DeepSeek 1214 SWE-Bench Pro trajectories (`16 baseline` + `16 nonhuman` `r13`) by command type — alongside Opus 5.5 native `Read/Grep/Bash` telemetry — exposes the true theoretical ceiling of shell output filters such as RTK (*Rust Token Killer*):
+
+| Command Category (`r13`, `n = 16` `nonhuman` runs) | Share of Tool Bytes (`1,294k` chars) | Total Bill Share (`DS rc=0.02`) | Total Bill Share (`rc=0.05, wo=5`) | Total Bill Share (`GLM rc=0.186`) | Compressible by Shell Filter (RTK)? |
+|---|---:|---:|---:|---:|---|
+| **`code_read`** (`sed -n`/`cat`/`nl` source code) | **`67.1%`** | **`14.8%`** | **`19.4%`** | **`42.1%`** | **No** (mandatory code to edit) |
+| **`search_list`** (`rg`/`grep`/`find`/`ls`) | `16.7%` | `3.8%` | `5.1%` | `11.1%` | Yes (partially) |
+| **`test_run`** (`pytest`/`unittest`/`ansible-test`) | `6.2%` | `0.9%` | `1.0%` | `1.7%` | Yes (risk of cutting trace) |
+| **`git_cmd`** (`git diff`/`status`/`log`) | `5.7%` | `0.8%` | `0.9%` | `1.4%` | Yes (partially) |
+| **`edit_or_script` + `other`** | `4.3%` | `0.8%` | `0.9%` | `1.8%` | No |
+| **Total RTK-Eligible (`test + search + git`)** | `28.6%` | `5.6%` | `6.9%` | `14.3%` | — |
+| **Max Idealized RTK Saving (`70%` lossless, `0` retries)** | — | **`3.9%`** | **`4.8%`** | **`10.0%`** | *Upper bound only* |
+| **Safe Lossless Spill-to-Disk Guard (`> 8KB`, `80%`)** | — | **`0.4%`** | **`0.5%`** | **`1.0%`** | *Zero stacktrace loss* |
+
+*(Cross-check on Claude Opus 5.5 native tools: **all** `tool_result` tokens combined — `Read` + `Grep` + `Bash` — equal only **`8.2%`** of total bill under `nonhuman` [`8.6%` baseline], capping Bash-only RTK savings on Opus at **`< 2%–3%`**.)*
+
+**Two engineering conclusions follow directly from combining this table with Theorem 15b (`ε / p < ΔC / C_p`):**
+1. **Do NOT bundle or clone RTK inside `nonhuman`:** A `3.9%–4.8%` theoretical ceiling (`< 3%` on Opus) leaves almost zero margin for RTK's documented failure modes (over-aggressive stacktrace truncation forcing retry loops `+ΔN`, SQLite recall failures inside read-only OS/Docker sandboxes, and native `Read`/`Grep` bypass). Even a `4%` silent failure rate (`1` extra failed task per `25`) makes lossy shell filtering net negative in `E[C]/p`.
+2. **Where the real `15%–42%` untapped tool-result mass lives:** Not in `pytest` (`0.9%`) or `git status` (`0.8%`), but in **`code_read` (`67.1%` of all tool bytes)**. Structural code navigation (targeted line ranges, AST/LSP symbol outlines, `nonhuman`'s locate-first rule) attacks an order-of-magnitude larger surface than shell output compression.
+
 ---
 
 ## Part IV — The Unified 4-Layer Optimization Stack
@@ -301,20 +339,21 @@ Every coding agent stack optimizes along **four orthogonal, multiplicative layer
 3. **Stateful vs. Stateless Retries (Theorem 7):** Generalize i.i.d. stateless retries to **in-session error-feedback retries** where attempt `2` inherits context `C_1 + δ_err` with conditional resolve rate `p_2 > p_1`, deriving the exact cutoff between *continue debugging in-session* vs. *fresh restart* (attacking the `1.62×` failure tax).
 4. **Empirical Calibration of Unmeasured Theorems (Thms 5, 6, 8–13):** Compaction EOQ, mid-session model switching, two-stage cascades, and live subagent handoff quality `p'/p` await direct controlled SWE-Bench Pro measurement (`0` compactions and `0` subagent spawns occurred in the single-agent baseline corpus).
 
-### 2. High-Leverage Experimental Roadmap
+### 2. High-Leverage Experimental Roadmap (100% Harness- & Provider-Agnostic)
 
 | Priority | Experiment | Scientific Question Tested | Projected Spend |
 |---|---|---|---|
-| **P1** | **Live Subagent 3-Arm Ablation on SWE-Bench Pro** (`Inline nonhuman` vs `Same-Model Cold Subagent` vs `Lean Cheap Read-Only Scout`) on 16 tasks (`h01`–`h16`) | First controlled empirical verification of Theorems 9–13: measure real `ρ`, real `p'/p` handoff loss, and real TTL expiry rate. | `~$10–$15` |
-| **P2** | **High-`r_c` Regime Test — GLM-5.4 (`r_c = 0.186`)** (2-task smoke probe `~$2.5`, then 16 tasks) | First frontier test where cache-read weight is `3.7×–9.3×` higher (`64%` of bill), testing quadratic savings amplification and Theorem 10's shift toward same-model subagent viability. | `$2.5` probe / `~$32–$40` full |
-| **P3** | **In-Session Retry vs. Fresh Restart Threshold** (DeepSeek 1214 on hard/failing tasks `h01, h05, h10, h12`) | Empirically measure `c_f / c_s` failure tax and pinpoint the turn/context cutoff where restarting cleanly beats debugging inside a polluted context. | `~$1–$2` |
+| **P1** | **In-Session Debug vs. Fresh Restart Threshold** (DeepSeek 1214 on hard/failing tasks `h01, h05, h10, h12`) | Empirically measure stateful retry dynamics and find the exact turn/context cutoff where restarting cleanly beats continued debugging inside a polluted context (attacking the `1.23×–1.93×` failure tax; works on every harness/provider). | `~$1–$2` |
+| **P2** | **Structural Code Navigation (`code_read` Compression via AST/LSP Outline)** on SWE-Bench Pro | Directly targets the **`67.1%` `code_read` tool-byte mass** (`15%–42%` of bill) with `μ = 0, ε = 0`, where shell-only filters like RTK cannot reach. | `~$2–$4` |
+| **P3** | **High-`r_c` Regime Test — GLM-5.4 (`r_c = 0.186`)** (2-task smoke probe `~$2.5`, then 16 tasks) | First frontier test where cache-read weight is `3.7×–9.3×` higher (`64%` of bill), testing quadratic savings amplification and Theorem 10's shift toward same-model subagent viability. | `$2.5` probe / `~$32–$40` full |
+| **P4** | **Optional Live 2×2 Ablation: RTK × `nonhuman`** (DeepSeek 1214, 2 new arms paired against `r13`) | Empirically verify Theorem 15b and measure whether real RTK billed-cost savings stay near the `3.9%` theoretical ceiling or turn negative from truncation retries. | `~$2` |
 
 ---
 
 ## References
 
 - **Local Machine-Checked Proofs & Empirical Corpus:**
-  - [`proofs/AgenticCostMath.lean`](../proofs/AgenticCostMath.lean) · [`proofs/SubagentCostMath.lean`](../proofs/SubagentCostMath.lean) · [`proofs/verify_lean.py`](../proofs/verify_lean.py) — 27 Lean 4.29.1 theorems (`Rat`, zero `sorry`)
+  - [`proofs/AgenticCostMath.lean`](../proofs/AgenticCostMath.lean) · [`proofs/SubagentCostMath.lean`](../proofs/SubagentCostMath.lean) · [`proofs/verify_lean.py`](../proofs/verify_lean.py) — 29 Lean 4.29.1 theorems (`Rat`, zero `sorry`)
   - [`scripts/audit_science.py`](../scripts/audit_science.py) — reproducible quantitative audit & counterfactual subagent replay
   - [`README.md`](../README.md) · [`FAILURE_MODES.md`](../FAILURE_MODES.md) · [`results/MODEL.md`](../results/MODEL.md)
   - Held-out SWE-Bench Pro reports: [Opus 5.5](../results/real/README.md) · [Gemini 4 Neon](../results/real_gemini_neon/RESULT.md) · [Gemini 4 Hydrogen](../results/real_gemini_hydrogen/RESULT.md) · [DeepSeek 1214](../results/real_deepseek_1214/RESULT.md) · [GPT-6.3 Astra](../results/real_gpt_astra/RESULT.md) · [`v1.3-rc` Negative Ablation](../results/ablation_v13_math/RESULT.md)

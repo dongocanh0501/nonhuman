@@ -236,6 +236,37 @@ theorem stochastic_eviction_constant_hazard (m : Nat) (P u wc rc wo g q : Rat) (
   have h2 := sum_asc_nat m
   grind
 
+/-! ### Theorem 15: Competence Uncertainty & Silent-Error Ceiling -/
+
+/--
+**Theorem 15a (Competence-Uncertainty Fallback Break-Even).**
+When a weaker subagent has unknown competence probability `q_ok` (even with 100% fallback
+detection and zero silent errors, so parent falls back to inline work `C_in` with probability
+`1 - q_ok`), expected cost `C_sub + (1 - q_ok)·C_in` beats staying inline iff `q_ok > C_sub / C_in`.
+-/
+theorem competence_fallback_breakeven (q_ok C_sub C_in : Rat) (hCin : 0 < C_in) :
+    C_sub + (1 - q_ok) * C_in < C_in ↔ q_ok > C_sub / C_in := by
+  have h := rat_div_lt_iff (a := C_sub) (b := q_ok) hCin
+  constructor
+  · intro hyp; exact h.mpr (by grind)
+  · intro hyp; have := h.mp hyp; grind
+
+/--
+**Theorem 15b (Silent-Error Tolerance Ceiling under Renewal `E[C]/p`).**
+If ANY lossy optimization (a weaker scout subagent OR an aggressive lossy output filter such
+as RTK) saves `ΔC` on a run of baseline cost `C_p` while introducing a silent failure rate `ε`
+(reducing task resolve probability from `p` to `p - ε > 0`), expected cost per resolved task
+improves iff the relative silent-error rate is strictly below the fractional bill saving:
+`ε / p < ΔC / C_p`.
+-/
+theorem silent_error_ceiling (C_p ΔC p ε : Rat)
+    (hC : 0 < C_p) (hp : 0 < p) (hpe : 0 < p - ε) :
+    (C_p - ΔC) / (p - ε) < C_p / p ↔ ε / p < ΔC / C_p := by
+  have h := subagent_quality_adjusted_breakeven C_p ΔC p (p - ε) hC hp hpe
+  have hsimp : 1 - (p - ε) / p = ε / p := by grind
+  rw [hsimp] at h
+  exact h
+
 end SubagentCostMath
 
 /-! ### Axiom Audit (must contain ONLY standard Lean axioms, zero `sorryAx`) -/
@@ -246,3 +277,5 @@ end SubagentCostMath
 #print axioms SubagentCostMath.subagent_quality_adjusted_breakeven
 #print axioms SubagentCostMath.stochastic_eviction_tax
 #print axioms SubagentCostMath.stochastic_eviction_constant_hazard
+#print axioms SubagentCostMath.competence_fallback_breakeven
+#print axioms SubagentCostMath.silent_error_ceiling

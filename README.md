@@ -85,7 +85,7 @@ $$
 \mathbb{E}[C_{\text{task}}] = \frac{\mathbb{E}[C]}{p_{\text{success}}}
 $$
 
-> **Lean 4 proofs:** All 27 cost, quadratic-crossover, thinking break-even, cache-invalidation, compaction-EOQ, model-switching, retry, cascade, subagent-delegation, and stochastic cache-eviction theorems are machine-checked over exact rationals (`Rat`) in Lean 4.29.1 with zero `sorry` and zero external imports: [`proofs/AgenticCostMath.lean`](proofs/AgenticCostMath.lean) (20) & [`proofs/SubagentCostMath.lean`](proofs/SubagentCostMath.lean) (7) (`python3 proofs/verify_lean.py`).
+> **Lean 4 proofs:** All 29 cost, quadratic-crossover, thinking break-even, cache-invalidation, compaction-EOQ, model-switching, retry, cascade, subagent-delegation, stochastic cache-eviction, and competence/silent-error theorems are machine-checked over exact rationals (`Rat`) in Lean 4.29.1 with zero `sorry` and zero external imports: [`proofs/AgenticCostMath.lean`](proofs/AgenticCostMath.lean) (20) & [`proofs/SubagentCostMath.lean`](proofs/SubagentCostMath.lean) (9) (`python3 proofs/verify_lean.py`).
 >
 > **Body of Science & Subagent Economics:** Full synthesis of the 10 future-proof invariant axioms (stress-tested at 100× intelligence), cross-model empirical laws across all 352+ runs, and counterfactual subagent replay (`python3 scripts/audit_science.py`): [`docs/SCIENCE.md`](docs/SCIENCE.md).
 >

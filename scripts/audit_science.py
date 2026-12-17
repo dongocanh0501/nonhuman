@@ -109,6 +109,14 @@ def verify_theorems_9_to_14() -> None:
         q = Fraction(rng.randint(1, 20), 100)
         evict_sum = sum((wc - rc) * q * (Psub + i * g) for i in range(m))
         assert evict_sum == (wc - rc) * q * (m * Psub + g * m * (m - 1) / 2)
+        # Theorem 15a: competence fallback breakeven
+        q_ok = Fraction(rng.randint(1, 10), 10)
+        C_sub_v, C_in_v = rpos() * 100, rpos() * 100
+        assert (C_sub_v + (1 - q_ok) * C_in_v < C_in_v) == (q_ok > C_sub_v / C_in_v)
+        # Theorem 15b: silent-error ceiling
+        eps = Fraction(rng.randint(1, 2), 10)
+        if p > eps:
+            assert ((Cp - dC) / (p - eps) < Cp / p) == (eps / p < dC / Cp)
 
 
 def main() -> None:
@@ -260,7 +268,15 @@ def main() -> None:
             print(f"  {label}: " + " | ".join(parts))
 
     verify_theorems_9_to_14()
-    print("\n=== 6. EXACT RATIONAL FUZZ CHECK (THEOREMS 9-14) ===")
+    print("\n=== 6. OPUS 5.5 ALL-TOOL RESULT UPPER BOUND (h01..h16) ===")
+    opus_rs = load_runs(RES / "real/billed_runs.csv", True)
+    for arm in ("baseline", "nonhuman"):
+        ar = [r for r in opus_rs if r["arm"] == arm]
+        tr_est = sum(float(r["tool_result_tok"]) * (1.25 + 0.05 * (float(r["calls"]) - 1) / 2.0) for r in ar)
+        tot_c = sum(float(r["cost"]) for r in ar)
+        print(f"  Opus {arm:9s}: ALL tool_results (Read+Grep+Bash) = {tr_est/tot_c*100:4.1f}% of total bill")
+
+    print("\n=== 7. EXACT RATIONAL FUZZ CHECK (THEOREMS 9-15) ===")
     print("  OK: 5,000 exact Fraction cases passed with 0 errors.")
 
 
