@@ -75,15 +75,17 @@ Agent-written code is increasingly read only by agents. Comments, padding, narra
 
 ## Math
 
-An agent run is $N$ model calls. Call 1 pays for the fixed prefix $P$ ($u$ cache-write misses); each subsequent call re-reads $P$ plus every accumulated delta $\Delta_i$ (tool results, edits, prior turns) and emits visible output $o_i$ and thinking $h_i$. In units of one fresh input token (cache write $w_c$, cache read $r_c$, output $w_o$):
+An agent run is $N \ge 1$ model calls. Call 1 sends the fixed prefix $P$ ($u$ cold cache-write share, $1 - u$ warm cache-read share). After each call $i \in \{1, \dots, N - 1\}$, the loop appends $\delta_i$ tokens (tool results, prior reply, and prior thinking when kept), written to cache on call $i + 1$ and read on calls $i + 2, \dots, N$ (the final call's output is never cached). In units of one fresh input token (cache write $w_c$, cache read $r_c$, output $w_o$):
 
 $$
-C = \underbrace{P\left(w_c u + r_c(N - u)\right)}_{\text{prefix re-reads}} + \underbrace{\sum_{i=1}^{N} \Delta_i\left(w_c + r_c(N - i)\right)}_{\text{context growth}} + \underbrace{w_o \sum_{i=1}^{N} (o_i + h_i)}_{\text{output + thinking}}
+C = \underbrace{P\left(w_c u + r_c(N - u)\right)}_{\text{prefix re-reads}} + \underbrace{\sum_{i=1}^{N-1} \delta_i\left(w_c + r_c(N - 1 - i)\right)}_{\text{context growth}} + \underbrace{w_o \sum_{k=1}^{N} (o_k + h_k)}_{\text{output + thinking}}
 $$
 
 $$
-\mathbb{E}[C_{\text{task}}] = \frac{C}{p_{\text{success}}}
+\mathbb{E}[C_{\text{task}}] = \frac{\mathbb{E}[C]}{p_{\text{success}}}
 $$
+
+> **Lean 4 proofs:** All 20 cost, quadratic-crossover, cache-invalidation, compaction-EOQ, model-switching, retry, and cascade theorems are machine-checked over exact rationals (`Rat`) in Lean 4.29.1 with zero `sorry` and zero external imports: [`proofs/AgenticCostMath.lean`](proofs/AgenticCostMath.lean) (`python3 proofs/verify_lean.py`).
 
 **Claude Opus 5.5** (`1 / 1.25 cw / 0.05 cr / 5 out`), **Gemini 4 Neon** (`$3 / $0.15 / $15` per 1M), **Gemini 4 Hydrogen** (`$1.50 / $0.075 / $7.50` per 1M), **DeepSeek V4.1 Flash-1214** (`$0.30 / $0.006 / $1.20` peak), and **GPT-6.3 Astra High** (`$8 / $0.40 / $40` Standard `<=272k` ctx, checked `2026-12-17`) all follow this exact accounting (`0.00%` match across all 240 SWE-Bench Pro runs):
 
