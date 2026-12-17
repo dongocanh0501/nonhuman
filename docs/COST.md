@@ -14,7 +14,7 @@ $$
 
 Here $o_k$ is visible output and $h_k$ is thinking output. The second equation models independent retries until success. The README compares total cost across all attempts in the evaluation, including failures.
 
-[Lean proofs and verification](../proofs/README.md) · [Experiment with the formula in the prompt](../results/ablation_v13_math/RESULT.md)
+[Lean proofs and verification](../proofs/README.md) · [Body of science (29 proofs & subagent economics)](SCIENCE.md) · [Experiment with the formula in the prompt](../results/ablation_v13_math/RESULT.md)
 
 ## What the models spent
 

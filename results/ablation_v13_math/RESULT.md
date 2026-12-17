@@ -2,14 +2,14 @@
 
 **Decision: REJECT `v1.3-rc` — keep `nonhuman v1.2` unchanged.**
 
-Putting the formally proved Lean 4 cost objective (`E[C]/p`, [`proofs/AgenticCostMath.lean`](../../proofs/AgenticCostMath.lean)) directly into the skill prompt caused a **statistically significant `+15.6%` cost regression** (`1.156×`, 95% CI `1.052–1.297`) and `-1` resolved task (`12/16` vs `13/16`) on DeepSeek V4.1 Flash-1214 across all 16 held-out SWE-Bench Pro tasks. `69.3%` of the cost increase came from a **`+21.9%` surge in thinking tokens** (`25.6k → 31.2k` per run), providing direct empirical confirmation of Theorem 2 (`marginal_thinking_breakeven`).
+Putting the formally proved Lean 4 cost objective (`E[C]/p`, [`proofs/AgenticCostMath.lean`](../../proofs/AgenticCostMath.lean)) directly into the skill prompt caused a **statistically significant `+15.6%` cost regression** (`1.156×`, 95% CI `1.052–1.297`) and `-1` resolved task (`12/16` vs `13/16`) on DeepSeek V4.1 Flash-1214 across all 16 held-out SWE-Bench Pro tasks. `69.3%` of the cost increase came from a **`+21.9%` surge in thinking tokens** (`25.6k → 31.2k` per run), providing direct empirical confirmation of Theorem 3 (`marginal_thinking_breakeven`).
 
 ---
 
 ## 1. Hypothesis & Tested Diff (`v1.3-rc`)
 
 - **Hypothesis:** Frontier reasoning models understand formal math well; replacing `v1.2`'s plain-prose opening sentence with the exact append-only cost identity `C = P(w_c·u + r_c(N - u)) + Σ_{i=1..N-1} δ_i(w_c + r_c(N - 1 - i)) + w_o·Σ_{k=1..N}(o_k + h_k)` and its `E[C]/p` objective might help the model generalize cost tradeoffs beyond static rules (especially filtering early `δ_i` before entry).
-- **Pre-test risk (Theorem 2):** On reasoning models where thinking stays in context (`η = 1`), extra thinking tokens cost `w_o + w_c + r_c R` per token and can rapidly erase call-reduction savings.
+- **Pre-test risk (Theorem 3):** On reasoning models where thinking stays in context (`η = 1`), extra thinking tokens cost `w_o + w_c + r_c R` per token and can rapidly erase call-reduction savings.
 - **Exact prompt tested:** [`skill_v13rc.md`](skill_v13rc.md) (`sha256: f86429217e7a8813185cccd26d49e0c55d2161236682539efcd90c39396a4027`) vs `v1.2` body (`sha256: 0d1915ea919dde5cf92df882587953901794563ccbd7aa6f19e4137e127a0471`). Only two surgical spots changed: the opening objective paragraph (including an explicit anti-overthinking guard: *"follow the fast-path rules below—never spend extra thinking trying to plan away a single call"*) and an entry-filtering clause in `Small tool output`. All five operational rule sections and all contract/security guards remained byte-identical.
 - **Measured prefix delta:** `ctx0(v1.3-rc − v1.2) = +143.1` tokens (`+140` to `+147` across all 16 tasks).
 
@@ -45,7 +45,7 @@ Exact 4-term decomposition (mean base-input units per run at `1 / 0.02 cr / 4 ou
 | **Thinking (`4 × h_k`)** | `149.4k` | **`102.3k`** | **`124.6k`** | **`+22.3k` (`+21.9%`)** | **`69.3%`** |
 
 1. **Thinking inflation drove `69.3%` of the regression**, even though `v1.3-rc` explicitly warned *"never spend extra thinking trying to plan away a single call"*.
-2. **Textbook live Theorem 2 cliff on `h04`:** `v1.3-rc` cut `h04` calls from **`53 → 40` (`−13` calls)**, yet thinking tokens jumped from **`77.2k → 105.8k` (`+28.6k`, `+37%`)**, turning a 13-call reduction into a **`+11.8%` net cost increase** (`605.9k → 677.3k`).
+2. **Textbook live Theorem 3 cliff on `h04`:** `v1.3-rc` cut `h04` calls from **`53 → 40` (`−13` calls)**, yet thinking tokens jumped from **`77.2k → 105.8k` (`+28.6k`, `+37%`)**, turning a 13-call reduction into a **`+11.8%` net cost increase** (`605.9k → 677.3k`).
 3. **Trace audit — analytical priming, not literal equation solving:** Direct inspection of all 16 `r14` thinking streams showed **zero** explicit quotes of `E[C]/p`, `δ_i`, or the cost equation inside chain-of-thought blocks. Instead, dense mathematical notation at the very top of the system prompt primed the model into heavier analytical reasoning and diluted the crisp imperative framing of `v1.2`.
 
 ---

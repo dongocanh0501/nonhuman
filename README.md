@@ -87,7 +87,7 @@ $$
 
 A cheaper attempt can cost more overall if it fails often enough. The benchmark records one attempt per condition, so we report cost and solved tasks separately.
 
-[Full cost equation and breakdown](docs/COST.md) · [Lean proofs](proofs/README.md)
+[Full cost equation and breakdown](docs/COST.md) · [Lean proofs](proofs/README.md) · [Body of science](docs/SCIENCE.md)
 
 ## Cost mechanics
 
