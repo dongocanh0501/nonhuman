@@ -18,10 +18,16 @@
 
 ---
 
-<picture>
-  <source media="(prefers-color-scheme: dark)" srcset="assets/hero-dark.svg">
-  <img alt="nonhuman v1.2 on 16 held-out SWE-Bench Pro tasks: -18% billed cost on Claude Opus 5.5 (16/16 resolved, 13.7 to 11.2 calls), -23% on Gemini 4 Neon XHigh (16/16 resolved, 28.2 to 20.6 calls), -29% on Gemini 4 Hydrogen XHigh (16/16 resolved, 24.6 to 17.1 calls), -30% on DeepSeek V4.1 Flash-1214 (13/16 vs 12/16 resolved, 32.6 to 24.7 calls), and -42% on GPT-6.3 Astra High (15/16 vs 14/16 resolved, 20.6 to 16.5 calls)" src="assets/hero-light.svg">
-</picture>
+<p align="center">
+  <a href="results/real/README.md"><picture><source media="(prefers-color-scheme: dark)" srcset="assets/card-opus-dark.svg"><img alt="Claude Opus 5.5: -18% billed cost (16/16 resolved, 13.7 to 11.2 calls)" src="assets/card-opus-light.svg" width="48.8%"></picture></a>&nbsp;
+  <a href="results/real_gemini_neon/RESULT.md"><picture><source media="(prefers-color-scheme: dark)" srcset="assets/card-neon-dark.svg"><img alt="Gemini 4 Neon XHigh: -23% billed cost (16/16 resolved, 28.2 to 20.6 calls)" src="assets/card-neon-light.svg" width="48.8%"></picture></a>
+  <br>
+  <a href="results/real_gemini_hydrogen/RESULT.md"><picture><source media="(prefers-color-scheme: dark)" srcset="assets/card-hydrogen-dark.svg"><img alt="Gemini 4 Hydrogen XHigh: -29% billed cost (16/16 resolved, 24.6 to 17.1 calls)" src="assets/card-hydrogen-light.svg" width="48.8%"></picture></a>&nbsp;
+  <a href="results/real_deepseek_1214/RESULT.md"><picture><source media="(prefers-color-scheme: dark)" srcset="assets/card-deepseek-dark.svg"><img alt="DeepSeek V4.1 Flash-1214: -30% billed cost (13/16 vs 12/16 resolved, 32.6 to 24.7 calls)" src="assets/card-deepseek-light.svg" width="48.8%"></picture></a>
+  <br>
+  <a href="results/real_gpt_astra/RESULT.md"><picture><source media="(prefers-color-scheme: dark)" srcset="assets/card-astra-dark.svg"><img alt="GPT-6.3 Astra High: -42% billed cost (15/16 vs 14/16 resolved, 20.6 to 16.5 calls)" src="assets/card-astra-light.svg" width="48.8%"></picture></a>&nbsp;
+  <a href="https://github.com/nagisanzenin/nonhuman/issues/new?template=request_benchmark.yml"><picture><source media="(prefers-color-scheme: dark)" srcset="assets/card-request-dark.svg"><img alt="Request a model to benchmark — open a GitHub Issue" src="assets/card-request-light.svg" width="48.8%"></picture></a>
+</p>
 
 ## Install
 

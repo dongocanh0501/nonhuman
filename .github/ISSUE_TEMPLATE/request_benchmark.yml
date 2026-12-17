@@ -1,0 +1,33 @@
+name: Request a Model Benchmark
+description: Suggest a Model × Harness pair you want benchmarked with nonhuman on SWE-Bench Pro.
+title: "[Request] Benchmark <Model> on <Harness>"
+labels: ["benchmark"]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        Want to see `nonhuman` tested on another model or coding harness? Leave the details below (or react 👍 on an existing request issue to upvote it).
+        If you want to run and submit the benchmark yourself via PR, use **Claim a Benchmark Run** instead.
+  - type: input
+    id: model
+    attributes:
+      label: Model & Provider
+      description: Exact model name and reasoning/thinking setting if applicable.
+      placeholder: "e.g. Claude Sonnet 5.5 / Qwen3 Coder / Kimi K3.1 / GLM-5.3"
+    validations:
+      required: true
+  - type: input
+    id: harness
+    attributes:
+      label: Coding Harness / IDE
+      placeholder: "e.g. Claude Code / Codex CLI / Antigravity / Cursor / OpenCode / Cline"
+    validations:
+      required: true
+  - type: textarea
+    id: context
+    attributes:
+      label: Notes (optional)
+      description: Why this combo matters to you, or whether you'd like to help run / sponsor API credits.
+      placeholder: "Optional context..."
+    validations:
+      required: false

@@ -154,46 +154,83 @@ def svg(w, h, body, title):
     )
 
 
-def hero(T):
-    cards = [
-        ("Claude Opus 5.5", "Claude Code · pre-registered", OPUS, T["model_opus"]),
-        ("Gemini 4 Neon XHigh", "Antigravity CLI · generalisation", NEON, T["model_neon"]),
-        ("Gemini 4 Hydrogen XHigh", "Antigravity CLI · cross-tier", HYDRO, T["model_hydro"]),
-        ("DeepSeek V4.1 Flash-1214", "Claude Code · generalisation", DS1214, T["model_ds"]),
-        ("GPT-6.3 Astra High", "Codex CLI · cross-harness", ASTRA, T["model_astra"]),
+def _model_card_body(T, x, y, cw, ch, title, sub, D, accent):
+    lo, hi = D["ci"]["nonhuman"]
+    ci_txt = f"{lo:.2f}–{hi:.2f}"
+    d_res = D["resolved"]["nonhuman"] - D["resolved"]["baseline"]
+    res_lab = f"resolved ({d_res:+d})" if d_res else "resolved"
+    b = f'<rect x="{x+0.5:.1f}" y="{y+0.5:.1f}" width="{cw-1:.1f}" height="{ch-1}" rx="10" fill="{T["tile"]}" stroke="{T["border"]}" stroke-width="1"/>'
+    b += f'<rect x="{x+20:.1f}" y="{y+0.5:.1f}" width="52" height="2.5" rx="1" fill="{accent}"/>'
+    b += optic_dots(x + 24, y + 24.5, T["brand"])
+    b += text(x + 36, y + 29, title, T["t1"], 14, 650)
+    b += text(x + cw - 20, y + 28, sub, T["t3"], 11, 400, "end")
+    pct = f"{(D['rel']['nonhuman'] - 1) * 100:+.0f}%".replace("-", "−")
+    b += text(x + 20, y + 83, pct, T["brand"], 34, 750, mono=True)
+    b += text(x + 124, y + 66, "billed cost vs no skill", T["t2"], 12.5, 500)
+    b += text(x + 124, y + 83, f"{D['rel']['nonhuman']:.2f}× ({ci_txt}) · Ponytail {D['rel']['ponytail']:.2f}×", T["t3"], 11, mono=True)
+    b += f'<line x1="{x+20:.1f}" y1="{y+102:.1f}" x2="{x+cw-20:.1f}" y2="{y+102:.1f}" stroke="{T["grid"]}" stroke-width="1"/>'
+    cols = [
+        (f"{D['resolved']['nonhuman']}/{len(D['valid'])}", res_lab),
+        (f"{D['calls']['baseline']:.1f} → {D['calls']['nonhuman']:.1f}", "calls / run"),
+        (f"{D['cheaper']['nonhuman']}/{len(D['valid'])}", "tasks cheaper"),
     ]
+    xs = [x + 20, x + 162, x + 324]
+    for cx, (val, lab) in zip(xs, cols):
+        b += text(cx, y + 127, val, T["t1"], 14, 650, mono=True)
+        b += text(cx, y + 144, lab, T["t3"], 11)
+    return b
+
+
+def _request_card_body(T, x, y, cw, ch):
+    b = f'<rect x="{x+0.5:.1f}" y="{y+0.5:.1f}" width="{cw-1:.1f}" height="{ch-1}" rx="10" fill="{T["tile"]}" stroke="{T["t3"]}" stroke-opacity="0.55" stroke-width="1" stroke-dasharray="5,4"/>'
+    b += f'<rect x="{x+20:.1f}" y="{y+0.5:.1f}" width="52" height="2.5" rx="1" fill="{T["brand"]}" opacity="0.75"/>'
+    b += optic_dots(x + 24, y + 24.5, T["t3"])
+    b += text(x + 36, y + 29, "Request a model to benchmark", T["t1"], 14, 650)
+    b += text(x + cw - 20, y + 28, "GitHub Issue ↗", T["brand"], 11, 600, "end")
+    b += text(x + 20, y + 79, "+ Next?", T["t1"], 28, 700, mono=True)
+    b += text(x + 152, y + 66, "Sonnet · Qwen · Kimi · GLM · Llama", T["t2"], 12, 500)
+    b += text(x + 152, y + 83, "Cursor · Windsurf · Cline · OpenCode", T["t3"], 11, mono=True)
+    b += f'<line x1="{x+20:.1f}" y1="{y+102:.1f}" x2="{x+cw-20:.1f}" y2="{y+102:.1f}" stroke="{T["grid"]}" stroke-width="1"/>'
+    b += text(x + 20, y + 127, "16 tasks", T["t1"], 14, 650, mono=True)
+    b += text(x + 20, y + 144, "SWE-Bench Pro", T["t3"], 11)
+    b += text(x + 162, y + 127, "Vote / PR", T["t1"], 14, 650, mono=True)
+    b += text(x + 162, y + 144, "negative results welcome", T["t3"], 11)
+    b += text(x + cw - 20, y + 127, "Open issue →", T["brand"], 13.5, 700, "end", mono=True)
+    b += text(x + cw - 20, y + 144, "click card", T["t3"], 11, 400, "end")
+    return b
+
+
+def hero_specs(T):
+    return [
+        ("opus", "Claude Opus 5.5", "Claude Code · pre-registered", OPUS, T["model_opus"]),
+        ("neon", "Gemini 4 Neon XHigh", "Antigravity CLI · generalisation", NEON, T["model_neon"]),
+        ("hydrogen", "Gemini 4 Hydrogen XHigh", "Antigravity CLI · cross-tier", HYDRO, T["model_hydro"]),
+        ("deepseek", "DeepSeek V4.1 Flash-1214", "Claude Code · generalisation", DS1214, T["model_ds"]),
+        ("astra", "GPT-6.3 Astra High", "Codex CLI · cross-harness", ASTRA, T["model_astra"]),
+    ]
+
+
+def hero(T):
+    specs = hero_specs(T)
     w, gap, ch = 900, 14, 164
-    cw = (w - gap) / 2  # 443px each (2 + 2 + 1 centered)
+    cw = (w - gap) / 2  # 443px each in a symmetric 2x3 grid
     h = 3 * ch + 2 * gap
     b = ""
-    for i, (title, sub, D, accent) in enumerate(cards):
+    for i, (_, title, sub, D, accent) in enumerate(specs):
         col, row = i % 2, i // 2
-        x = (0.5 if i == 4 else col) * (cw + gap)
-        y = row * (ch + gap)
-        lo, hi = D["ci"]["nonhuman"]
-        ci_txt = f"{lo:.2f}–{hi:.2f}"
-        d_res = D["resolved"]["nonhuman"] - D["resolved"]["baseline"]
-        res_lab = f"resolved ({d_res:+d})" if d_res else "resolved"
-        b += f'<rect x="{x+0.5:.1f}" y="{y+0.5:.1f}" width="{cw-1:.1f}" height="{ch-1}" rx="10" fill="{T["tile"]}" stroke="{T["border"]}" stroke-width="1"/>'
-        b += f'<rect x="{x+20:.1f}" y="{y+0.5:.1f}" width="52" height="2.5" rx="1" fill="{accent}"/>'
-        b += optic_dots(x + 24, y + 24.5, T["brand"])
-        b += text(x + 36, y + 29, title, T["t1"], 14, 650)
-        b += text(x + cw - 20, y + 28, sub, T["t3"], 11, 400, "end")
-        pct = f"{(D['rel']['nonhuman'] - 1) * 100:+.0f}%".replace("-", "−")
-        b += text(x + 20, y + 83, pct, T["brand"], 34, 750, mono=True)
-        b += text(x + 124, y + 66, "billed cost vs no skill", T["t2"], 12.5, 500)
-        b += text(x + 124, y + 83, f"{D['rel']['nonhuman']:.2f}× ({ci_txt}) · Ponytail {D['rel']['ponytail']:.2f}×", T["t3"], 11, mono=True)
-        b += f'<line x1="{x+20:.1f}" y1="{y+102:.1f}" x2="{x+cw-20:.1f}" y2="{y+102:.1f}" stroke="{T["grid"]}" stroke-width="1"/>'
-        cols = [
-            (f"{D['resolved']['nonhuman']}/{len(D['valid'])}", res_lab),
-            (f"{D['calls']['baseline']:.1f} → {D['calls']['nonhuman']:.1f}", "calls / run"),
-            (f"{D['cheaper']['nonhuman']}/{len(D['valid'])}", "tasks cheaper"),
-        ]
-        xs = [x + 20, x + 162, x + 324]
-        for cx, (val, lab) in zip(xs, cols):
-            b += text(cx, y + 127, val, T["t1"], 14, 650, mono=True)
-            b += text(cx, y + 144, lab, T["t3"], 11)
-    return svg(w, h, b, "nonhuman headline results on Claude Opus 5.5, Gemini 4 Neon XHigh, Gemini 4 Hydrogen XHigh, DeepSeek V4.1 Flash-1214, and GPT-6.3 Astra High")
+        b += _model_card_body(T, col * (cw + gap), row * (ch + gap), cw, ch, title, sub, D, accent)
+    b += _request_card_body(T, cw + gap, 2 * (ch + gap), cw, ch)
+    return svg(w, h, b, "nonhuman headline results across 5 models and request-a-model CTA")
+
+
+def hero_cards(T):
+    cw, ch = 443, 164
+    out = {}
+    for slug, title, sub, D, accent in hero_specs(T):
+        body = _model_card_body(T, 0, 0, cw, ch, title, sub, D, accent)
+        out[f"card-{slug}"] = svg(cw, ch, body, f"nonhuman on {title}")
+    out["card-request"] = svg(cw, ch, _request_card_body(T, 0, 0, cw, ch), "Request a model to benchmark on GitHub Issues")
+    return out
 
 
 def anatomy(T):
@@ -317,4 +354,6 @@ def by_task(T):
 for mode, T in THEME.items():
     for name, fn in (("hero", hero), ("cost-anatomy", anatomy), ("cost-per-task", by_task)):
         open(os.path.join(OUT, f"{name}-{mode}.svg"), "w").write(fn(T))
+    for cname, csvg in hero_cards(T).items():
+        open(os.path.join(OUT, f"{cname}-{mode}.svg"), "w").write(csvg)
 print("Rendered:", sorted(os.listdir(OUT)))
