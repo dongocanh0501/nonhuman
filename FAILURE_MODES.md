@@ -13,6 +13,7 @@ nonhuman only removes things. Each rule can therefore break a result only in a f
 | Less output: types optional | missing types costing the next agent lookups | keep typed signatures; follow the codebase |
 | Less output: ≤ 1 test | an untested new behaviour | one compact test for new non-trivial logic |
 | Small tool output | a truncated failure line | never cut off the failing line |
+| Formal math objective in prompt (`v1.3-rc` ablation) | analytical priming inflates thinking `h_k` past Theorem 2 break-even (`+21.9%` thinking, `+15.6%` total cost, `12/16` vs `13/16` resolved on DeepSeek 1214) | **rejected (`v1.2` kept)**: derive rules from math offline, keep prompt as lean operational imperatives ([`results/ablation_v13_math/RESULT.md`](results/ablation_v13_math/RESULT.md)) |
 | (all) | dropped validation, auth, escaping or bounds | "Never cut" list; if unsure, keep the guard |
 
 Observed so far (real-repo pilot): one renamed-identifier miss and one incomplete-cleanup miss, both in the "terseness leaking into the contract" rows. The v1.2 guards were written for those rows, not for those tasks.

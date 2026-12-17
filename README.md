@@ -86,6 +86,8 @@ $$
 $$
 
 > **Lean 4 proofs:** All 20 cost, quadratic-crossover, cache-invalidation, compaction-EOQ, model-switching, retry, and cascade theorems are machine-checked over exact rationals (`Rat`) in Lean 4.29.1 with zero `sorry` and zero external imports: [`proofs/AgenticCostMath.lean`](proofs/AgenticCostMath.lean) (`python3 proofs/verify_lean.py`).
+>
+> **Why the formula is not inside `SKILL.md`:** A controlled ablation (`v1.3-rc`) embedding the exact Lean 4 objective into the prompt increased DeepSeek V4.1 Flash-1214 cost by `+15.6%` (`1.156×`, 95% CI `1.05–1.30`), driven `69%` by `+21.9%` thinking-token inflation (`12/16` vs `13/16` resolved) — confirming Theorem 2 (`marginal_thinking_breakeven`) empirically: [`results/ablation_v13_math/RESULT.md`](results/ablation_v13_math/RESULT.md).
 
 **Claude Opus 5.5** (`1 / 1.25 cw / 0.05 cr / 5 out`), **Gemini 4 Neon** (`$3 / $0.15 / $15` per 1M), **Gemini 4 Hydrogen** (`$1.50 / $0.075 / $7.50` per 1M), **DeepSeek V4.1 Flash-1214** (`$0.30 / $0.006 / $1.20` peak), and **GPT-6.3 Astra High** (`$8 / $0.40 / $40` Standard `<=272k` ctx, checked `2026-12-17`) all follow this exact accounting (`0.00%` match across all 240 SWE-Bench Pro runs):
 
