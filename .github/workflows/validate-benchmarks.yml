@@ -5,6 +5,9 @@ on:
     paths:
       - "results/**"
       - "scripts/verify.py"
+      - "scripts/charts.py"
+      - "scripts/benchmark_figures.py"
+      - "assets/*.svg"
       - "scripts/validate_submission.py"
       - ".github/workflows/validate-benchmarks.yml"
   push:
@@ -12,6 +15,9 @@ on:
     paths:
       - "results/**"
       - "scripts/verify.py"
+      - "scripts/charts.py"
+      - "scripts/benchmark_figures.py"
+      - "assets/*.svg"
       - "scripts/validate_submission.py"
 
 permissions:
@@ -28,6 +34,9 @@ jobs:
         uses: actions/setup-python@v5
         with:
           python-version: "3.12"
+
+      - name: Check editable figures against published runs
+        run: python3 scripts/charts.py --check
 
       - name: Verify maintainer SWE-Bench Pro datasets (Opus 5.5 + Gemini 4 Neon)
         run: |

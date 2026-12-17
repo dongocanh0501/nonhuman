@@ -1,6 +1,6 @@
 # Real-repository results
 
-`python3 scripts/verify.py` reads this folder and prints the README table, its bootstrap interval and the
+`python3 scripts/verify.py` reads this folder and prints the Opus cost ratios, bootstrap intervals and the
 pre-registered checks. `--tasks` adds one row per task; `--cache-read 0.1` reproduces the older price weight.
 
 | file | content |
@@ -33,5 +33,4 @@ Both CSVs hold 96 Opus runs: 48 held-out (16 tasks × 3 arms, run 1) and 48 pilo
 | `tool_result_tok`, `tool_use_tok`, `text_tok` | tiktoken `o200k_base` counts of tool results, tool-call inputs and prose. These are not Claude tokens |
 
 Until 2026-11-26 the `cost` column used a cache-read weight of 0.1, which gives 0.802× for nonhuman instead of 0.816×.
-`scripts/verify.py` never reads `cost`; it recomputes from the token columns. The fixture CSVs one level up
-(`results/billed_*.csv`) still use 0.1, as the README says for that table.
+`scripts/verify.py` never reads `cost`; it recomputes from the token columns.

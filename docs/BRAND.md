@@ -1,38 +1,16 @@
-# `nonhuman` Brand Guidelines
+# nonhuman design guidelines
 
-> **Identity:** Machine-native stealth minimalism — geometric, empirical, built for agents.
+Start with the dark version. Ship the same information in light mode. The cover establishes the identity, and the figures explain the evidence.
 
----
+## Identity and cover
 
-## 1. Brand Essence
+Write **nonhuman** in lowercase. The wordmark may end in a forward-leaning prime, **nonhuman′**. Preserve the graphite Phantom’s angular hood, split cloak and black face with three circular optics, one above two.
 
-`nonhuman` optimizes code and agent workflows for the next agent, not a human reader. The visual system mirrors that engineering philosophy: sharp low-poly geometry, high-contrast monochrome surfaces, and one unmistakable optical signal color.
+The [2022 × 778 cover](../assets/banner-dark-v3.png) is the only AI-generated artwork in the current README. Use it unchanged for both themes. Keep the figure on the left, the white wordmark on a dark field on the right, and the light behind the hood. Use mist, dark stone and subtle reflections for depth. Keep numbers, charts and descriptive copy outside the artwork.
 
-- **Wordmark:** Always lowercase `nonhuman`, optionally terminated by the angled Volt/Moss prime slash (`nonhuman′`). Never capitalize as `NonHuman` or `NONHUMAN`.
-- **Voice:** Exact, empirical, understated. Verified numbers (`−18%`, `−23%`, `16/16`, `513/516`) lead; no marketing hype or sparkle emojis.
+Edit the [dark](../assets/mascot-dark.svg) and [light](../assets/mascot-light.svg) mascot vectors directly. Allow one face width of clear space. Use the full mascot from 24 px and the optical mark at smaller sizes. The existing PNG avatar is a platform export.
 
----
-
-## 2. Mascot & Visual Assets
-
-The **`nonhuman` Phantom** is a low-poly faceted stealth-graphite cowl silhouette with an obtuse-angled ridge crown, split geometric cloak, deep obsidian face void, and three circular optic dots arranged in an inverted triangle.
-
-| Asset | Path | Usage |
-|---|---|---|
-| Hero Banner (`1280×714`) | `assets/banner-dark-v2.jpg` | Universal GitHub README hero banner (Dark & Light) — *"The Next Agents"* nocturnal monolith fog; X / OG preview |
-| Square Avatar (`512×512`) | `assets/avatar.png` | GitHub org/repo icon, X profile, plugin marketplace |
-| Vector Mascot (Dark) | `assets/mascot-dark.svg` | Dark docs headers, stickers, dark UI badges |
-| Vector Mascot (Light) | `assets/mascot-light.svg` | Light docs headers, print, light UI badges |
-
-### Clearspace & Minimum Size
-- Keep clearspace equal to at least **1× the face-void width** on all sides of the mascot.
-- Minimum size for the full mascot is `24×24 px`; for `16×16 px` favicons, use the dark faceted head with the 3 circular Volt optic dots.
-
----
-
-## 3. Color Palette
-
-High-contrast neutral foundations paired with a single high-visibility brand signal (**Volt** in Dark Mode, **Moss** in Light Mode for WCAG AA/AAA contrast).
+## Palette and type
 
 | Role | Token | Dark Mode | Light Mode | Usage |
 |---|---|---|---|---|
@@ -44,39 +22,60 @@ High-contrast neutral foundations paired with a single high-visibility brand sig
 | Secondary Ink | `text.secondary` | `#D4D4D8` | `#3F3F46` | Subtitles, table body, comparator labels |
 | Muted Ink | `text.muted` | `#8E8E98` | `#71717A` | Axis labels, metadata, captions |
 | **Brand Signal** | `accent.volt` | `#C8FF2E` *(Volt)* | `#4D7C0F` *(Moss)* | Mascot optics, `nonhuman` series, `−18%`/`−23%` KPIs |
-| Comparator | `chart.comparator` | `#F97316` | `#EA580C` | Ponytail bars in per-task comparison, context growth |
+| Comparator | `chart.comparator` | `#F97316` | `#EA580C` | Ponytail squares and intervals, context growth |
 | Data: Prefix | `chart.prefix` | `#60A5FA` | `#2563EB` | Prefix re-reads, Claude Opus 5.5 accent |
 | Data: Output | `chart.output` | `#34D399` | `#059669` | Visible output segment |
 | Data: Thinking | `chart.thinking` | `#FBBF24` | `#D97706` | Thinking tokens segment |
 
-> [!IMPORTANT]
-> Never set `#C8FF2E` (Volt) text directly on white or light backgrounds. Use `#4D7C0F` (Moss) on light surfaces; Volt dots remain legible in Light Mode only when framed inside the dark face void.
+Use Volt on dark surfaces and Moss on light surfaces. Keep the accent sparse. Use the brighter muted tones `#A1A1AA` and `#60606A` for small benchmark labels. Keep labels in a system sans serif, with Menlo or a monospace fallback for numeric columns. Use a 10 px card radius and quiet 1 px dividers.
 
----
+## Hero cards
 
-## 4. Typography & Geometry
+<picture>
+  <source media="(prefers-color-scheme: dark)" srcset="../assets/card-opus-dark.svg">
+  <img src="../assets/card-opus-light.svg" alt="Example Opus cost card with a 1× reference and one dot per task" width="552">
+</picture>
 
-- **Display / Wordmark:** Bold Geometric Sans (`-apple-system`, `Inter`, `Segoe UI`, `Helvetica Neue`), weight `700–800`, tight tracking `-0.04em`.
-- **Monospace / Metrics / CLI:** `JetBrains Mono`, `SF Mono`, `ui-monospace`, `Menlo` with tabular numerals for benchmark tables and formulas.
-- **Radius & Framing:** `10px` on hero metric tiles, `2.5–3.5px` bar end caps, subtle `90°` corner registration brackets (`┌ ┐ └ ┘`) on banners.
+- Keep the headline on the left and the plot on the right. Show resolved tasks and mean calls per run underneath. The arrow runs from no skill to nonhuman.
+- The dashed horizontal line is **1×**, the cost of the same task without a skill. Each stem ends at a single observed cost ratio. Place savings below the line in Volt or Moss and equal or higher costs on or above it in the primary ink.
+- Keep h01–h16 in order, separated by repository. Share one vertical scale across all models. If a value exceeds the plot, expand the shared range and inspect all cards. Never clip or sort away an overrun.
+- Compute the headline from the ratio of **summed** costs, including unsuccessful attempts. Averaging the dots would weight tasks differently.
+- Show all five model cards above installation in three rows, ending with the request card. Keep them visible on page load. Each card links to its report. Avoid repeating the same numbers in badges.
 
----
+## README structure
 
-## 5. Charts & README Elements
+Keep Philosophy, Math and Cost mechanics visible. Explain the next-agent trade-off, then show how repeated reads and retries affect cost. Keep equations editable in GitHub Markdown and link to the full derivation.
 
-All README charts are rendered programmatically from `results/` via `python3 scripts/charts.py`:
-- **Hero KPI Cards (`hero-dark/light.svg`):** Headline `−18%` and `−23%` figures in `accent.volt`, anchored by the 3-dot triangular optic motif.
-- **Cost Decomposition (`cost-anatomy-dark/light.svg`):** 4 distinct categorical segments; `nonhuman` row label and savings callout highlighted in `accent.volt`.
-- **Per-Task Comparison (`cost-per-task-dark/light.svg`):** `nonhuman` in `accent.volt` paired against Ponytail in high-contrast orange (`#F97316` Dark / `#EA580C` Light) so per-task savings read immediately.
-- **Badges:** Flat (`style=flat-square`) dark graphite labels (`#111114`) with Volt/neutral values; maximum 5 badges in the header.
+In Cost mechanics, show no-skill shares and call statistics, then the three-condition breakdown. Keep the four component colors consistent. A fitted slope describes an association across runs.
 
----
+Show both benchmark figures inline, with cost by model followed by cost by task. Reserve expandable sections for secondary installation options.
 
-## 6. Do & Don't
+## Scientific figures
 
-| Do | Don't |
+| Figure | Encoding |
 |---|---|
-| Pair every SVG data chart with `<picture>` Dark + Light sources | Render dark-text SVG charts on dark mode or white-text charts on light mode |
-| Keep Volt (`#C8FF2E`) under ~10% of viewport area as a sharp signal | Flood backgrounds or prose with neon green |
-| Preserve the faceted stealth-graphite geometry & obtuse ridge crown | Recolor the hooded mascot pure white or exaggerate a tall pointed peak |
-| Let pre-registered benchmark numbers lead every headline | Add AI hype buzzwords, glowing brains, or sparkle emojis |
+| Cost by model | Filled circles for nonhuman, hollow orange squares for Ponytail. The vertical dashed reference marks 1×. Whiskers show paired 95% bootstrap intervals over tasks, with 10,000 draws and seed 0. |
+| Cost by task | Use the same two shapes. Connect only the two results for the same task. Keep the three repository groups and one horizontal 1× reference per model. |
+| Cost breakdown | Preserve all four components, including thinking. Normalize to each model’s own no-skill cost. |
+
+State the sample size, comparison and limits near the chart. Only the Opus protocol was pre-registered. Keep retired synthetic results and security claims out of the README. Link to the [verification commands](BENCHMARKS.md) and [cost model](COST.md) for details.
+
+## Maintenance for agents
+
+| Change | Edit |
+|---|---|
+| Model names, task order, pricing weights, themes and source files | [scripts/charts.py](../scripts/charts.py), especially `hero_specs`, `REPO_GROUPS`, `THEME` and `load_dataset` |
+| Cards, summary, per-task layout | [scripts/benchmark_figures.py](../scripts/benchmark_figures.py), especially `card`, `cost_shares`, `cost_anatomy`, `summary` and `by_task` |
+| Measurements | Published run CSVs and grade JSONL files under [results](../results/). Keep original measurements intact when changing the design. |
+| Explanations, links and alt text | [README](../README.md), report pages and this guide |
+
+From the repository root, use Python’s standard library.
+
+```bash
+python3 scripts/charts.py
+python3 scripts/charts.py --check
+```
+
+The first command writes the SVGs. The second checks the expected files without writing. Keep text, dots, intervals and axes as SVG elements. Make durable edits in Python because rebuilding replaces manual edits to chart SVGs. Use the same card files in reports. Older PNG exports and their standalone renderers remain available for historical use.
+
+Before submitting, compare the dark and light SVGs at README width, verify that labels fit and points stay in range, and check the percentages against the published data. Update prose and alt text when results change. Commit the source and both themes together. Use a GitHub `<picture>` with a dark source and light fallback. No image model, browser or external font is needed to rebuild the charts.
